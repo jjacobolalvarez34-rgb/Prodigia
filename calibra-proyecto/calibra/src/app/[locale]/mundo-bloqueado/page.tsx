@@ -29,14 +29,14 @@ export default async function MundoBloqueadoPage({ searchParams }: Props) {
   const { user, profile } = await requireUsuario(supabase, "/mundo-bloqueado");
 
   if (!mundo || !esMundoPago(mundo)) {
-    redirect("/");
+    redirect("/inicio");
   }
 
   // Si ya lo compró (volvió con el back del navegador después de
   // pagarlo, por ejemplo) no tiene sentido mostrarle la pantalla de
   // compra — mandarlo directo a donde iba.
   if (tieneMundo(profile, mundo)) {
-    redirect(next || "/");
+    redirect(next || "/inicio");
   }
 
   // Cometas aparte: si 0279 todavía no se aplicó, la columna no existe (saldo 0).
@@ -50,7 +50,7 @@ export default async function MundoBloqueadoPage({ searchParams }: Props) {
         nombreMundo={tMundos(mundo)}
         puntosIniciales={profile.puntos_total}
         cometasIniciales={(filaCometas as { cometas?: number } | null)?.cometas ?? 0}
-        destino={next || "/"}
+        destino={next || "/inicio"}
         ventaConDinero={pagosHabilitados() && !user.is_anonymous && productosConPrecio().includes("mundo_suelto")}
       />
     </>

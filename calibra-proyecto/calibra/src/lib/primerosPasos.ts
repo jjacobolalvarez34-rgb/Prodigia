@@ -45,13 +45,13 @@ export const RUTA_APP_PRIMEROS_PASOS: Partial<Record<TareaPrimerosPasos, string>
 // Adónde lleva en la web.
 export const RUTA_WEB_PRIMEROS_PASOS: Partial<Record<TareaPrimerosPasos, string>> = {
   reto_diario: "/reto-diario",
-  tecnica: "/",
+  tecnica: "/inicio",
   amigo: "/amigos",
   duelo_amigo: "/amigos",
   misiones: "/recompensas",
   constelacion: "/recompensas",
   placa: "/tienda",
-  racha: "/",
+  racha: "/inicio",
 };
 
 export function textoPremioPrimerPaso(p: Pick<PasoPrimerosPasos, "premio" | "cantidad">): string {

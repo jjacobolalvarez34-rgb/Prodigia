@@ -53,11 +53,11 @@ interface Props {
   invitado?: boolean;
 }
 
-function LogoLink({ colorMundo, onClic }: { colorMundo: string; onClic: (e: React.MouseEvent, href: string) => void }) {
+function LogoLink({ colorMundo, onClic, href = "/" }: { colorMundo: string; onClic: (e: React.MouseEvent, href: string) => void; href?: string }) {
   return (
     <Link
-      href="/"
-      onClick={(e) => onClic(e, "/")}
+      href={href}
+      onClick={(e) => onClic(e, href)}
       className="flex items-center gap-2 font-display text-lg font-bold tracking-tight text-foreground"
     >
       <Logo size={26} colorAro={colorMundo} />
@@ -77,7 +77,7 @@ function BotonVolverAtras({ colorMundo }: { colorMundo: string }) {
   const router = useRouter();
   const pathname = usePathname();
   const pedirConfirmacion = usePedirConfirmacionSalida();
-  if (pathname === "/") return null;
+  if (pathname === "/" || pathname === "/inicio") return null;
   return (
     <button
       type="button"
@@ -146,7 +146,7 @@ export default function Header({ autenticado = false, invitado = false }: Props)
       <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4">
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {autenticado && <BotonVolverAtras colorMundo={colorMundo} />}
-          <LogoLink colorMundo={colorMundo} onClic={manejarClic} />
+          <LogoLink colorMundo={colorMundo} onClic={manejarClic} href={autenticado ? "/inicio" : "/"} />
           {autenticado && <MundoSelector />}
         </div>
         {/* flex-wrap en vez de overflow-x-auto a propósito: un contenedor
@@ -161,11 +161,11 @@ export default function Header({ autenticado = false, invitado = false }: Props)
         <nav className="flex flex-1 flex-wrap items-center justify-end gap-x-4 gap-y-1 sm:gap-x-5 sm:gap-y-2">
           {autenticado && (
             <Link
-              href="/"
-              onClick={(e) => manejarClic(e, "/")}
+              href="/inicio"
+              onClick={(e) => manejarClic(e, "/inicio")}
               aria-label={t("inicio")}
               className="shrink-0 text-texto-secundario transition-colors hover:text-foreground"
-              style={pathname === "/" ? { color: colorMundo } : undefined}
+              style={pathname === "/inicio" ? { color: colorMundo } : undefined}
             >
               <IconCasa className="h-5 w-5" />
             </Link>

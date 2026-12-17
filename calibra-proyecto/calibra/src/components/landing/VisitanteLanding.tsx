@@ -19,7 +19,7 @@ type PasoTutorial = "presentacion" | "intro" | "ciudad" | "mecanismo";
 // ahí se crea la sesión de invitado y se entra a /demo/[mundo], que continúa el resto
 // (partida de prueba, tour, promo Pro, elegir 2 mundos gratis). La vieja pregunta
 // «¿Ya conoces Prodigia?» la reemplaza el botón «Ya tengo cuenta» de la presentación.
-export default function VisitanteLanding() {
+export default function VisitanteLanding({ conSesion = false }: { conSesion?: boolean }) {
   const t = useTranslations("Landing");
   const router = useRouter();
   const [paso, setPaso] = useState<PasoTutorial>("presentacion");
@@ -52,7 +52,7 @@ export default function VisitanteLanding() {
   }
 
   if (paso === "presentacion") {
-    return <LandingPublica onJugar={jugar} />;
+    return conSesion ? <LandingPublica conSesion /> : <LandingPublica onJugar={jugar} />;
   }
 
   return (

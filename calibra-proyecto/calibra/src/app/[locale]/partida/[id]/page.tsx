@@ -55,7 +55,7 @@ export default async function PartidaCompartidaPage({ params }: Props) {
         <Header />
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-5 px-4 py-20 text-center">
           <p className="text-sm text-texto-secundario">{tp("publica.noExiste")}</p>
-          <BotonEnlace href="/" destacado>
+          <BotonEnlace href="/inicio" destacado>
             {tp("publica.volverInicio")}
           </BotonEnlace>
         </div>
@@ -81,7 +81,7 @@ export default async function PartidaCompartidaPage({ params }: Props) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`/api/partida/tarjeta?id=${id}&l=${locale}`} alt={titulo} className="h-full w-full object-cover" />
         </div>
-        <BotonEnlace href="/" destacado colorHex={color} className="py-4">
+        <BotonEnlace href="/inicio" destacado colorHex={color} className="py-4">
           {tp("publica.cta")}
         </BotonEnlace>
         {lados.length > 0 && (

@@ -15,8 +15,8 @@ Empezado el 2026-12-17. Parte de la revisión del usuario (`REVISION_PAGINA_POR_
 | # | Parte | Qué cambia | Estado |
 |---|---|---|---|
 | 1 | Textos y enlaces | Descripción para compartir, manifiesto e imagen de redes dicen «15 ciudades» (decían «cálculo mental y lógica»); etiquetas en las cifras del panel de docentes; `/ranking` lleva a `/leaderboard`. Sin cambio visual. | Hecha y publicada (cf405488) |
-| 2 | Aviso «¡Ya hay app!» | Completo arriba de la página; al bajar queda solo el ícono (sin la ✕). | Hecha, por revisar |
-| 2b | La portada siempre en `/` | La portada se ve con o sin sesión (con sesión: «Ir a jugar»); el inicio de jugador pasa a su propia ruta y al iniciar sesión se llega ahí. | Propuesta, esperando el visto bueno |
+| 2 | Aviso «¡Ya hay app!» | Completo arriba de la página; al bajar queda solo el ícono (sin la ✕). | Hecha, por revisar (f5b8692b) |
+| 2b | La portada siempre en `/` | La portada se ve con o sin sesión (con sesión: «Ir a jugar»); el inicio de jugador pasa a su propia ruta y al iniciar sesión se llega ahí. | Hecha, por revisar |
 | 3 | Portada | Banner de «Gánale al modelo» menos fuerte o debajo del hero; texto cortado del ticket. | Pendiente |
 | 4 | Inicio: avisos | Los cinco avisos apilados pasan a una sola franja de la misma forma. | Pendiente |
 | 5 | Inicio: retos | Diario, semanal y del finde en una fila de tarjetas iguales. | Pendiente |

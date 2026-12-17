@@ -23,7 +23,7 @@ export default function TarjetaTarea({ tarea, ahora }: { tarea: MiTarea; ahora: 
         : plazo.tipo === "manana"
           ? t("manana")
           : t("dias", { n: plazo.n });
-  const ruta = esMundoPago(tarea.mundo) ? RUTA_MUNDO_PAGO[tarea.mundo] : "/";
+  const ruta = esMundoPago(tarea.mundo) ? RUTA_MUNDO_PAGO[tarea.mundo] : "/inicio";
 
   return (
     <div className="flex items-center gap-4 rounded-2xl border border-border bg-surface p-4">

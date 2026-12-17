@@ -12,8 +12,8 @@ export async function confirmarCuenta(formData: FormData) {
   const tokenHash = formData.get("token_hash");
   const type = formData.get("type");
   // Solo rutas internas (revisión 2026-10-14: evitar redirigir a otro dominio).
-  const nextCrudo = (formData.get("next") as string) || "/";
-  const next = nextCrudo.startsWith("/") && !nextCrudo.startsWith("//") && !nextCrudo.startsWith("/\\") ? nextCrudo : "/";
+  const nextCrudo = (formData.get("next") as string) || "/inicio";
+  const next = nextCrudo.startsWith("/") && !nextCrudo.startsWith("//") && !nextCrudo.startsWith("/\\") ? nextCrudo : "/inicio";
   const ref = formData.get("ref");
 
   if (typeof tokenHash !== "string" || typeof type !== "string" || !tokenHash || !type) {

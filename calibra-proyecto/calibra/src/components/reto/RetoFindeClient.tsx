@@ -261,7 +261,7 @@ export default function RetoFindeClient({
               </Boton>
             )}
             {listaRanking}
-            <Boton atras className="w-full py-3" onClick={() => router.push("/")}>
+            <Boton atras className="w-full py-3" onClick={() => router.push("/inicio")}>
               {t("volver")}
             </Boton>
           </motion.div>

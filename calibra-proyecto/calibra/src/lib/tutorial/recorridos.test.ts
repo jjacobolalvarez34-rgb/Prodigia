@@ -33,7 +33,8 @@ describe("tutorial guiado", () => {
   });
 
   it("elige el recorrido según la ruta de la web", () => {
-    expect(recorridoDeRutaWeb("/")).toBe("inicio");
+    expect(recorridoDeRutaWeb("/inicio")).toBe("inicio");
+    expect(recorridoDeRutaWeb("/")).toBeNull();
     expect(recorridoDeRutaWeb("/quimia")).toBe("ciudad");
     expect(recorridoDeRutaWeb("/quimia/practica")).toBeNull();
     expect(recorridoDeRutaWeb("/rankeds")).toBe("competir");

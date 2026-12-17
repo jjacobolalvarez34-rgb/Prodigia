@@ -230,7 +230,7 @@ export default function DiagnosticoMelodiaClient({ destino }: Props) {
               </p>
             )}
             <button
-              onClick={() => router.push(guardadoOk ? destino : "/")}
+              onClick={() => router.push(guardadoOk ? destino : "/inicio")}
               className="w-full rounded-2xl px-6 py-4 font-display font-semibold text-white"
               style={{ background: guardadoOk ? `linear-gradient(120deg, ${COLOR_MELODIA}, #E8B84B)` : "var(--error)" }}
             >

@@ -32,7 +32,7 @@ export default function LoginForm({ next }: Props) {
       setEntrandoInvitado(false);
       return;
     }
-    router.push(next ?? "/");
+    router.push(next ?? "/inicio");
     router.refresh();
   }
 
@@ -71,7 +71,7 @@ export default function LoginForm({ next }: Props) {
       return;
     }
 
-    router.push(next ?? "/");
+    router.push(next ?? "/inicio");
     router.refresh();
   }
 

@@ -90,7 +90,7 @@ export default function BienvenidaPro({ userId, yaEraPro }: { userId: string; ya
             </ul>
             <p className="rounded-2xl border border-[#5DE4FF]/40 bg-[#5DE4FF]/10 px-4 py-3 text-sm">{t("contador")}</p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/" className="flex-1 rounded-full bg-[#7C5CFF] px-6 py-3 text-center font-display font-bold text-white">
+              <Link href="/inicio" className="flex-1 rounded-full bg-[#7C5CFF] px-6 py-3 text-center font-display font-bold text-white">
                 {t("volver")}
               </Link>
               <Link href="/pro" className="flex-1 rounded-full border border-white/25 px-6 py-3 text-center font-display font-bold text-white">

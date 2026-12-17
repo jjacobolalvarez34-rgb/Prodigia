@@ -9,7 +9,7 @@ interface Props {
 
 export default async function OnboardingPage({ searchParams }: Props) {
   const { next } = await searchParams;
-  const destino = next ?? "/";
+  const destino = next ?? "/inicio";
 
   const supabase = await createClient();
 

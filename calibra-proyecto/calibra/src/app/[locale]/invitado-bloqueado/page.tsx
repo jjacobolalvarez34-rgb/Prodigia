@@ -32,7 +32,7 @@ export default async function InvitadoBloqueadoPage({ searchParams }: Props) {
   // Si una cuenta real llega acá (link viejo, back del navegador), no
   // hay nada que desbloquear — no tiene sentido para ella.
   if (!user.is_anonymous) {
-    redirect("/");
+    redirect("/inicio");
   }
 
   const etiqueta = seccion?.trim() || t("etiquetaPorDefecto");
@@ -57,7 +57,7 @@ export default async function InvitadoBloqueadoPage({ searchParams }: Props) {
           <ConvertirCuenta />
         </div>
 
-        <BotonEnlace href="/" variante="secundario" atras>
+        <BotonEnlace href="/inicio" variante="secundario" atras>
           {t("volverInvitado")}
         </BotonEnlace>
       </div>

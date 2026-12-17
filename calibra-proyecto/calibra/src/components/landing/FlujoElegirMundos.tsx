@@ -80,7 +80,7 @@ export default function FlujoElegirMundos() {
     // acá se reconoce y se manda a la home, que ya muestra sus mundos.
     if (rpcError) {
       if (rpcError.message?.includes("ya elegiste")) {
-        router.push("/");
+        router.push("/inicio");
         router.refresh();
         return;
       }
@@ -88,7 +88,7 @@ export default function FlujoElegirMundos() {
       setEnviando(false);
       return;
     }
-    router.push("/");
+    router.push("/inicio");
     router.refresh();
   }
 

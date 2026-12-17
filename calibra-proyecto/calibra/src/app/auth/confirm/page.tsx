@@ -41,7 +41,7 @@ export default async function ConfirmarPage({
             <form action={confirmarCuenta} className="mt-5">
               <input type="hidden" name="token_hash" value={tokenHash} />
               <input type="hidden" name="type" value={type} />
-              <input type="hidden" name="next" value={next ?? "/"} />
+              <input type="hidden" name="next" value={next ?? "/inicio"} />
               {ref && <input type="hidden" name="ref" value={ref} />}
               <Boton type="submit" className="w-full">
                 {t("boton")}

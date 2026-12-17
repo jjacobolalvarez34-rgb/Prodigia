@@ -18,7 +18,7 @@ export default async function AdminColegiosPage() {
   const supabase = await createClient();
   const { user, profile } = await requireUsuario(supabase, "/admin/colegios");
   if (!profile.es_admin) {
-    redirect("/");
+    redirect("/inicio");
   }
 
   const { data } = await supabase.rpc("listar_licencias_admin");

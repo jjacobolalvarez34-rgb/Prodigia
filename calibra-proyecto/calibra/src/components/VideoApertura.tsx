@@ -9,6 +9,7 @@ import { useRouter, usePathname as usePathnameLocal } from "@/i18n/navigation";
 import { decoracionHabilitada } from "@/lib/decoracion";
 import { RUTAS_DE_JUEGO } from "./alineacion/CapaAlineacion";
 import { useRelojEventos } from "./temas/relojEventos";
+import { createClient } from "@/lib/supabase/client";
 
 // Video de apertura de los eventos (Gran Alineación, Halloween…; cuál toca lo dice
 // videoAperturaActual), igual que en la app: si se entra a la web durante el evento,
@@ -159,8 +160,11 @@ export default function VideoApertura() {
   // al terminar, se ve todo actualizado ahí.
   useEffect(() => {
     if (!video?.alInicio) return;
-    const t = setTimeout(() => {
-      if (rutaRef.current !== "/") router.push("/");
+    // Desde 2026-12-17 el inicio de jugador vive en /inicio; sin sesión, la portada.
+    const t = setTimeout(async () => {
+      if (rutaRef.current === "/" || rutaRef.current === "/inicio") return;
+      const { data } = await createClient().auth.getSession();
+      router.push(data.session ? "/inicio" : "/");
     }, ENTRADA_MS);
     return () => clearTimeout(t);
   }, [video, router]);

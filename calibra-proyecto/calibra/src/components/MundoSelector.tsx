@@ -85,7 +85,7 @@ export default function MundoSelector() {
           className="absolute left-0 top-full z-30 mt-2 w-48 overflow-hidden rounded-xl border border-border bg-surface shadow-lg"
         >
           <Link
-            href="/"
+            href="/inicio"
             role="menuitem"
             className="flex items-center gap-2 px-3 py-2.5 text-sm font-medium text-texto-secundario transition-colors hover:bg-surface-2"
           >

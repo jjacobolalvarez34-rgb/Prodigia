@@ -51,7 +51,7 @@ export default async function RankedsBloqueadoPage({ searchParams }: Props) {
         </div>
 
         <Link
-          href="/"
+          href="/inicio"
           className="rounded-full bg-primario px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
         >
           {t("seguirPracticando")}

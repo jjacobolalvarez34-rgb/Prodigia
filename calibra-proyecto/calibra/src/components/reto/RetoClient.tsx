@@ -266,9 +266,9 @@ export default function RetoClient({ tipo, clave, problemas, yaCompletado, racha
             <div className="flex w-full flex-col gap-2">
               <div className="flex items-center justify-between">
                 <Link
-                  href="/"
+                  href="/inicio"
                   onClick={(e) => {
-                    const interceptado = pedirConfirmacion(() => router.push("/"));
+                    const interceptado = pedirConfirmacion(() => router.push("/inicio"));
                     if (interceptado) e.preventDefault();
                   }}
                   className="flex items-center gap-1 text-xs font-medium text-texto-secundario transition-colors hover:text-foreground"
@@ -346,7 +346,7 @@ export default function RetoClient({ tipo, clave, problemas, yaCompletado, racha
             )}
 
             <p className="text-sm text-texto-secundario">{t("vuelvePorProximo", { volver: texto.volver })}</p>
-            <Boton atras destacado className="w-full py-4" onClick={() => router.push("/")}>
+            <Boton atras destacado className="w-full py-4" onClick={() => router.push("/inicio")}>
               {t("volverAInicio")}
             </Boton>
           </motion.div>

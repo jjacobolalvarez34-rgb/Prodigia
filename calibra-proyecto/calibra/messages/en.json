@@ -6261,7 +6261,8 @@
       "precios": "Pricing",
       "colegios": "Schools",
       "entrar": "Log in",
-      "jugar": "Play"
+      "jugar": "Play",
+      "irAJugar": "Go play"
     },
     "hero": {
       "etiqueta": "Free · no sign-up",

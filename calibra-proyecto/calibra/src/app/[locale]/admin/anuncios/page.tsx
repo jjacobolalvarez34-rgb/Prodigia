@@ -15,7 +15,7 @@ export default async function AdminAnunciosPage() {
   const { user, profile } = await requireUsuario(supabase, "/admin/anuncios");
 
   if (!profile.es_admin) {
-    redirect("/");
+    redirect("/inicio");
   }
 
   const { data: anuncios } = await supabase.rpc("listar_anuncios_admin");

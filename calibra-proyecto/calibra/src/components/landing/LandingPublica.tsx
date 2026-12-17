@@ -30,7 +30,9 @@ import TicketPartida from "./TicketPartida";
 
 const CIUDADES_LUZ = MUNDOS_LANDING.map((m) => NEON_MUNDO[m.slug]);
 
-function BotonJugar({ onJugar, children, grande }: { onJugar?: () => void; children: ReactNode; grande?: boolean }) {
+// Sin onJugar (con sesión, o en /conoce) es un enlace: con sesión al inicio de jugador,
+// sin ella a «/», donde arranca el flujo del visitante.
+function BotonJugar({ onJugar, children, grande, conSesion }: { onJugar?: () => void; children: ReactNode; grande?: boolean; conSesion?: boolean }) {
   const contenido = (
     <>
       <span>{children}</span>
@@ -47,7 +49,7 @@ function BotonJugar({ onJugar, children, grande }: { onJugar?: () => void; child
     );
   }
   return (
-    <Link href="/" className={clasesBoton("primario", grande)} data-prueba="jugar">
+    <Link href={conSesion ? "/inicio" : "/"} className={clasesBoton("primario", grande)} data-prueba="jugar">
       {contenido}
     </Link>
   );
@@ -79,7 +81,7 @@ function Pregunta({ p, r }: { p: string; r: string }) {
   );
 }
 
-export default function LandingPublica({ onJugar }: { onJugar?: () => void }) {
+export default function LandingPublica({ onJugar, conSesion = false }: { onJugar?: () => void; conSesion?: boolean }) {
   const t = useTranslations("Presentacion");
   const locale = useLocale();
   const precios = preciosPresentacion(locale);
@@ -103,8 +105,8 @@ export default function LandingPublica({ onJugar }: { onJugar?: () => void }) {
               <a href="#precios" className="transition-colors hover:text-foreground">{t("nav.precios")}</a>
               <a href="#colegios" className="transition-colors hover:text-foreground">{t("nav.colegios")}</a>
             </nav>
-            <Link href="/login" className="text-sm font-semibold text-[#B9A8FF] hover:text-white" data-prueba="entrar">
-              {t("nav.entrar")}
+            <Link href={conSesion ? "/inicio" : "/login"} className="text-sm font-semibold text-[#B9A8FF] hover:text-white" data-prueba="entrar">
+              {conSesion ? t("nav.irAJugar") : t("nav.entrar")}
             </Link>
           </div>
         </header>
@@ -143,12 +145,14 @@ export default function LandingPublica({ onJugar }: { onJugar?: () => void }) {
                   transition={{ duration: 0.7, delay: 0.4, ease: SUAVE }}
                   className="flex flex-wrap items-center justify-center gap-3 md:justify-start"
                 >
-                  <BotonJugar onJugar={onJugar} grande>
-                    {t("hero.jugar")}
+                  <BotonJugar onJugar={onJugar} grande conSesion={conSesion}>
+                    {conSesion ? t("nav.irAJugar") : t("hero.jugar")}
                   </BotonJugar>
-                  <Link href="/login" className={clasesBoton("secundario", true)}>
-                    {t("hero.yaTengo")}
-                  </Link>
+                  {!conSesion && (
+                    <Link href="/login" className={clasesBoton("secundario", true)}>
+                      {t("hero.yaTengo")}
+                    </Link>
+                  )}
                 </motion.div>
                 <p className="font-mono text-xs text-[#5A6488]">
                   {t("hero.etiqueta")} ·{" "}
@@ -208,7 +212,7 @@ export default function LandingPublica({ onJugar }: { onJugar?: () => void }) {
                   precio={t("precios.gratis.precio")}
                   detalle={t("precios.gratis.detalle")}
                   items={itemsGratis}
-                  accion={<BotonJugar onJugar={onJugar}>{t("precios.gratis.boton")}</BotonJugar>}
+                  accion={<BotonJugar onJugar={onJugar} conSesion={conSesion}>{t("precios.gratis.boton")}</BotonJugar>}
                 />
                 <TarjetaPrecio
                   retraso={0.1}
@@ -289,7 +293,7 @@ export default function LandingPublica({ onJugar }: { onJugar?: () => void }) {
               <p className="text-lg text-texto-secundario">
                 {t("final.titulo")}. {t("final.texto")}
               </p>
-              <BotonJugar onJugar={onJugar} grande>
+              <BotonJugar onJugar={onJugar} grande conSesion={conSesion}>
                 {t("final.boton")}
               </BotonJugar>
             </div>

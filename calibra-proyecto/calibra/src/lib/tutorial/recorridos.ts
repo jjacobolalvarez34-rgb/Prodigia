@@ -102,7 +102,7 @@ const CIUDADES = ["numeria", "enigmia", "geografia", "quimia", "anatomia", "melo
 
 export function recorridoDeRutaWeb(ruta: string): IdRecorrido | null {
   const r = ruta.replace(/\/+$/, "") || "/";
-  if (r === "/") return "inicio";
+  if (r === "/inicio") return "inicio";
   const partes = r.split("/").filter(Boolean);
   if (partes.length === 1 && CIUDADES.includes(partes[0])) return "ciudad";
   const directo: Record<string, IdRecorrido> = { rankeds: "competir", social: "social", tienda: "tienda", recompensas: "recompensas", perfil: "perfil", curso: "curso", profesor: "docente" };

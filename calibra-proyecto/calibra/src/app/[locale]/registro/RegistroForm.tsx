@@ -168,7 +168,7 @@ export default function RegistroForm({ refId }: Props) {
       await supabase.rpc("conectar_por_invitacion", { p_token: refId });
     }
 
-    router.push("/");
+    router.push("/inicio");
     router.refresh();
   }
 

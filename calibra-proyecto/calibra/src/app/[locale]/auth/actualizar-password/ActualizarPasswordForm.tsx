@@ -38,7 +38,7 @@ export default function ActualizarPasswordForm() {
       return;
     }
 
-    router.push("/");
+    router.push("/inicio");
     router.refresh();
   }
 

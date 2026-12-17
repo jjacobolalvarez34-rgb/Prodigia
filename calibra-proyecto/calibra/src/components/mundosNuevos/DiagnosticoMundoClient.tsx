@@ -215,7 +215,7 @@ export default function DiagnosticoMundoClient({ slug, destino }: { slug: SlugMu
               {t("nivel", { n: nivelFinal })}
             </p>
             {!guardadoOk && <p className="text-sm text-error">{t("errorGuardado")}</p>}
-            <button onClick={() => router.push(guardadoOk ? destino : "/")} className="w-full rounded-2xl px-6 py-4 font-display font-semibold text-white" style={{ background: guardadoOk ? degradado : "var(--error)" }}>
+            <button onClick={() => router.push(guardadoOk ? destino : "/inicio")} className="w-full rounded-2xl px-6 py-4 font-display font-semibold text-white" style={{ background: guardadoOk ? degradado : "var(--error)" }}>
               {guardadoOk ? t("continuar") : tInicio("irAlInicio")}
             </button>
             {!guardadoOk && (
