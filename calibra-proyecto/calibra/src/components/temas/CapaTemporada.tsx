@@ -28,6 +28,22 @@ function imagen(svg: string): Promise<HTMLImageElement> {
   });
 }
 
+// 2026-12-17 («que los copos no provoquen tanto lag»): cada dibujo se rasteriza UNA vez a
+// un lienzo chico (estampar un SVG en cada cuadro obliga al navegador a redibujarlo), se
+// dibuja a ~30 cuadros por segundo, con menos partículas, y la nieve no gira.
+type Sprite = HTMLCanvasElement;
+const MS_POR_CUADRO = 1000 / 30;
+const FACTOR_CANTIDAD = 0.7;
+
+function rasterizar(img: HTMLImageElement, ancho: number): Sprite {
+  const alto = Math.max(1, Math.round((ancho * img.height) / Math.max(1, img.width)));
+  const c = document.createElement("canvas");
+  c.width = ancho;
+  c.height = alto;
+  c.getContext("2d")!.drawImage(img, 0, 0, ancho, alto);
+  return c;
+}
+
 interface Particula {
   x: number;
   y: number;
@@ -37,7 +53,7 @@ interface Particula {
   vGiro: number;
   fase: number;
   op: number;
-  img: HTMLImageElement;
+  img: Sprite;
 }
 
 export default function CapaTemporada() {
@@ -61,21 +77,22 @@ function Lienzo({ tema }: { tema: TemaActivo }) {
     const conPasante = capaVisible(tema, "pasante") && tema.tema.pasante;
     let vivo = true;
     let particulas: Particula[] = [];
-    let pasanteImg: HTMLImageElement | null = null;
+    let pasanteImg: Sprite | null = null;
+    let escala = 1;
     let pasante: { x: number; y: number; v: number; dir: 1 | -1; ancho: number; alto: number } | null = null;
     let proximoPasante = performance.now() + 6000 + Math.random() * 8000;
     let ultimo = performance.now();
 
     const ajustar = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      escala = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = window.innerWidth * escala;
+      canvas.height = window.innerHeight * escala;
+      ctx.setTransform(escala, 0, 0, escala, 0, 0);
     };
     ajustar();
     window.addEventListener("resize", ajustar);
 
-    const nueva = (imgs: HTMLImageElement[], arriba: boolean): Particula => {
+    const nueva = (imgs: Sprite[], arriba: boolean): Particula => {
       const w = window.innerWidth;
       const h = window.innerHeight;
       const tam = 12 + Math.random() * 14;
@@ -93,18 +110,27 @@ function Lienzo({ tema }: { tema: TemaActivo }) {
     };
 
     // Menos partículas en pantallas chicas.
-    const cantidad = Math.round(spec.cantidad * Math.min(1, Math.max(0.5, window.innerWidth / 1200)));
+    const cantidad = Math.round(spec.cantidad * FACTOR_CANTIDAD * Math.min(1, Math.max(0.5, window.innerWidth / 1200)));
+    const gira = spec.tipo !== "farol" && spec.tipo !== "linterna" && spec.tipo !== "nieve";
+    let ultimoDibujo = 0;
 
     Promise.all([
       Promise.all(spec.colores.map((c) => imagen(svgDeDibujo(PARTICULAS[spec.tipo], c, 2)))),
       conPasante ? imagen(svgDeDibujo(PASANTES[tema.tema.pasante!], undefined, 3)) : Promise.resolve(null),
-    ]).then(([imgs, imgPasante]) => {
+    ]).then(([svgs, svgPasante]) => {
       if (!vivo) return;
-      pasanteImg = imgPasante;
+      const lado = Math.round(28 * escala);
+      const imgs = svgs.map((s) => rasterizar(s, lado));
+      pasanteImg = svgPasante ? rasterizar(svgPasante, Math.round(260 * escala)) : null;
       particulas = Array.from({ length: cantidad }, () => nueva(imgs, false));
       const cuadro = (ahora: number) => {
         if (!vivo) return;
-        const dt = Math.min(0.05, (ahora - ultimo) / 1000);
+        if (ahora - ultimoDibujo < MS_POR_CUADRO) {
+          requestAnimationFrame(cuadro);
+          return;
+        }
+        ultimoDibujo = ahora;
+        const dt = Math.min(0.08, (ahora - ultimo) / 1000);
         ultimo = ahora;
         const w = window.innerWidth;
         const h = window.innerHeight;
@@ -128,13 +154,18 @@ function Lienzo({ tema }: { tema: TemaActivo }) {
             p.y += Math.sin(p.fase * 0.4) * p.v * 0.6 * dt;
           }
           if (p.y > h + 40 || p.y < -40 || p.x < -40 || p.x > w + 40) particulas[i] = nueva(imgs, true);
-          ctx.save();
           ctx.globalAlpha = p.op;
-          ctx.translate(p.x, p.y);
-          if (spec.tipo !== "farol" && spec.tipo !== "linterna") ctx.rotate(p.giro);
-          ctx.drawImage(p.img, -p.tam / 2, -p.tam / 2, p.tam, p.tam);
-          ctx.restore();
+          if (gira) {
+            const c = Math.cos(p.giro) * escala;
+            const s = Math.sin(p.giro) * escala;
+            ctx.setTransform(c, s, -s, c, p.x * escala, p.y * escala);
+            ctx.drawImage(p.img, -p.tam / 2, -p.tam / 2, p.tam, p.tam);
+          } else {
+            ctx.drawImage(p.img, p.x - p.tam / 2, p.y - p.tam / 2, p.tam, p.tam);
+          }
         }
+        if (gira) ctx.setTransform(escala, 0, 0, escala, 0, 0);
+        ctx.globalAlpha = 1;
         // Lo que cruza el cielo, cada ~40 s, en la franja de arriba.
         if (pasanteImg) {
           if (!pasante && ahora > proximoPasante) {
