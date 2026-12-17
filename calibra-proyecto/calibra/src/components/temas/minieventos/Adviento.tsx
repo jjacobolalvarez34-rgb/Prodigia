@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { MotionConfig, motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import DibujoTema from "@/components/temas/DibujoTema";
 import { createClient } from "@/lib/supabase/client";
@@ -11,7 +11,16 @@ import { abrirCasillaAdviento, casillasAdviento, diaUtc, esDomingo, mensajeError
 
 // Navidad · «Calendario de adviento» (0309): del 1 al 24 de diciembre, una casilla por
 // día (solo la de hoy): Fichas, y los domingos una cápsula del evento.
+// Se anima aunque el sistema pida reducir el movimiento (efecto de temporada, 2026-12-17).
 export default function Adviento({ desde }: { desde: string }) {
+  return (
+    <MotionConfig reducedMotion="never">
+      <CalendarioAdviento desde={desde} />
+    </MotionConfig>
+  );
+}
+
+function CalendarioAdviento({ desde }: { desde: string }) {
   const t = useTranslations("Minieventos.adviento");
   const en = useLocale() === "en";
   const ficha = COLECCIONES.navidad!.ficha;

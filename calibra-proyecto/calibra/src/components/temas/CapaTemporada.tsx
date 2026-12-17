@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { capaVisible, type TemaActivo } from "@/lib/temas/temas";
 import { PARTICULAS, PASANTES } from "@/lib/temas/dibujos";
 import { decoracionHabilitada, decoracionHabilitadaServerSnapshot, subscribeDecoracion } from "@/lib/decoracion";
-import { efectosHabilitados, efectosHabilitadosServerSnapshot, subscribeEfectos } from "@/lib/efectos";
+import { efectosNoApagadosEnAjustes, efectosHabilitadosServerSnapshot, subscribeEfectos } from "@/lib/efectos";
 import { svgDeDibujo } from "./DibujoTema";
 import { useTemaHoy } from "./useTemaHoy";
 
@@ -13,7 +13,8 @@ import { useTemaHoy } from "./useTemaHoy";
 // hojas, corazones… que caen o suben suaves por encima de todo, y cada tanto algo que
 // cruza arriba (el trineo, la bruja, el dragón). Un canvas fijo que no recibe toques;
 // los dibujos se convierten una vez en imágenes y después solo se estampan. Nunca
-// dentro de una partida, y se apaga con «Decoración de temporada» o «Efectos visuales».
+// dentro de una partida, y se apaga con «Decoración de temporada» o «Efectos visuales» (a
+// mano: «reducir movimiento» del sistema no la apaga).
 
 // Pantallas de juego: ahí no se dibuja nada encima.
 const RUTAS_DE_JUEGO = /\/(practica|duelo|duelos\/|reto-|reto\/|zen|serie|diagnostico|partida|calibracion)/;
@@ -43,7 +44,7 @@ export default function CapaTemporada() {
   const tema = useTemaHoy();
   const ruta = usePathname() ?? "";
   const decoracion = useSyncExternalStore(subscribeDecoracion, decoracionHabilitada, decoracionHabilitadaServerSnapshot);
-  const efectos = useSyncExternalStore(subscribeEfectos, efectosHabilitados, efectosHabilitadosServerSnapshot);
+  const efectos = useSyncExternalStore(subscribeEfectos, efectosNoApagadosEnAjustes, efectosHabilitadosServerSnapshot);
   const activa = !!tema && decoracion && efectos && !RUTAS_DE_JUEGO.test(ruta) && capaVisible(tema, "ambiente") && !!tema.tema.particulas;
   if (!activa || !tema) return null;
   return <Lienzo tema={tema} />;

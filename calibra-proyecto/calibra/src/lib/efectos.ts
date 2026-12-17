@@ -31,6 +31,17 @@ export function efectosHabilitados(): boolean {
   }
 }
 
+// Los efectos de temporada (la nieve de Navidad, el trineo) se ven aunque el sistema
+// pida reducir el movimiento (2026-12-17: «que siempre funcionen sin importar eso»); solo
+// los apaga quien los apagó a mano en Ajustes.
+export function efectosNoApagadosEnAjustes(): boolean {
+  try {
+    return localStorage.getItem(CLAVE) !== "off";
+  } catch {
+    return true;
+  }
+}
+
 export function efectosHabilitadosServerSnapshot(): boolean {
   return true;
 }

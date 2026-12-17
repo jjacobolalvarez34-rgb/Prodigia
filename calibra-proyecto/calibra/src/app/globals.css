@@ -1165,9 +1165,6 @@ html[data-borde="verde"] { --borde-tema: repeating-linear-gradient(90deg, #3DDC9
   0%, 100% { transform: translate3d(0, 30vh, 0); }
   50% { transform: translate3d(30px, 60vh, 0); }
 }
-@media (prefers-reduced-motion: reduce) {
-  [style*="carga-tema-"] { animation: none !important; }
-}
 
 /* Constelación completa: un pulso de luz recorre cada línea (Constelacion.tsx). */
 .constelacion-pulso {

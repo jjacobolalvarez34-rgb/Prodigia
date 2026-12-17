@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 
 // Carteles de evento del Inicio minimizados (pedido del 2026-10-28): por defecto se ven
@@ -71,7 +71,16 @@ export interface FranjaCartel {
 
 const SUAVE = [0.22, 1, 0.36, 1] as const;
 
-export default function CartelPlegable({ id, franja, children }: { id: string; franja: FranjaCartel; children: ReactNode }) {
+// Se anima aunque el sistema pida reducir el movimiento (efecto de temporada, 2026-12-17).
+export default function CartelPlegable(props: { id: string; franja: FranjaCartel; children: ReactNode }) {
+  return (
+    <MotionConfig reducedMotion="never">
+      <Cartel {...props} />
+    </MotionConfig>
+  );
+}
+
+function Cartel({ id, franja, children }: { id: string; franja: FranjaCartel; children: ReactNode }) {
   const t = useTranslations("Carteles");
   const abierto = useSyncExternalStore(
     suscribir,
