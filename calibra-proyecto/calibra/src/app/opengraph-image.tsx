@@ -42,7 +42,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", fontSize: 88, fontWeight: 700, color: "white" }}>Prodigia</div>
         <div style={{ display: "flex", fontSize: 32, color: "rgba(255,255,255,0.85)", marginTop: 12 }}>
-          Práctica adaptativa: cálculo mental y lógica
+          15 ciudades para entrenar tu cabeza
         </div>
       </div>
     ),

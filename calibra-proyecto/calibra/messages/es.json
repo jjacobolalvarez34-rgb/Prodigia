@@ -1204,7 +1204,7 @@
       "reintentar": "Reintentar"
     },
     "metadata": {
-      "description": "Práctica adaptativa de cálculo mental y lógica: dificultad que se ajusta a tu nivel."
+      "description": "Práctica adaptativa en 15 ciudades: matemáticas, ciencias, código, música e historia, con partidas de 60 segundos y duelos en vivo."
     },
     "guardiaSalida": {
       "titulo": "¿Seguro que quieres abandonar?",
@@ -6364,7 +6364,12 @@
         "Informe para imprimir y exportar"
       ],
       "boton": "Conoce el piloto para colegios",
-      "demo": "Ver la demo del panel"
+      "demo": "Ver la demo del panel",
+      "panel": {
+        "estudiantes": "estudiantes",
+        "alDia": "al día",
+        "precision": "precisión"
+      }
     },
     "faq": {
       "etiqueta": "Preguntas frecuentes",

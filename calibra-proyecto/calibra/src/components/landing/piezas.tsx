@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 // Piezas compartidas por la presentación (LandingPublica) y /docentes, con la estética
 // «Noche de Prodigia» (2026-11-23: neón que no se vea hecho con IA): fondo liso, sin
@@ -37,20 +38,21 @@ export function Encabezado({ titulo, texto, alinear = "centro" }: { titulo: Reac
 const COLORES_BARRAS = ["#9B85FF", "#2FD89B", "#3FC1D6", "#F2C14E", "#E36BF2", "#4FE0F5", "#FF8A3D"];
 
 export function MiniPanel() {
+  const t = useTranslations("Presentacion.colegios.panel");
   const barras = [38, 62, 45, 80, 70, 92, 58];
   return (
     <div aria-hidden="true" className="rounded-3xl border border-[#232B47] bg-[#10152A] p-5">
       <div className="grid grid-cols-3 gap-2">
         {[
-          ["28", "#F4F6FB"],
-          ["24", "#3DDC97"],
-          ["86 %", "#9B85FF"],
-        ].map(([v, c], i) => (
+          ["28", "#F4F6FB", t("estudiantes")],
+          ["24", "#3DDC97", t("alDia")],
+          ["86 %", "#9B85FF", t("precision")],
+        ].map(([v, c, etiqueta], i) => (
           <div key={i} className="rounded-xl border border-[#232B47] bg-[#0C1022] px-3 py-2">
-            <div className="h-1.5 w-8 rounded-full bg-[#232B47]" />
-            <p className="mt-1.5 font-mono text-lg font-bold" style={{ color: c }}>
+            <p className="font-mono text-lg font-bold" style={{ color: c }}>
               {v}
             </p>
+            <p className="text-xs text-[#8892B0]">{etiqueta}</p>
           </div>
         ))}
       </div>

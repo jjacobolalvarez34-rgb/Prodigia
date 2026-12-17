@@ -22,7 +22,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Prodigia",
     short_name: "Prodigia",
-    description: "Práctica adaptativa de cálculo mental y lógica: dificultad que se ajusta a tu nivel.",
+    description: "Práctica adaptativa en 15 ciudades: matemáticas, ciencias, código, música e historia, con partidas de 60 segundos y duelos en vivo.",
     start_url: "/",
     display: "standalone",
     background_color: "#FDFBF7",

@@ -1204,7 +1204,7 @@
       "reintentar": "Retry"
     },
     "metadata": {
-      "description": "Adaptive practice for mental math and logic: difficulty that adjusts to your level."
+      "description": "Adaptive practice across 15 cities: math, science, code, music and history, with 60-second games and live duels."
     },
     "guardiaSalida": {
       "titulo": "Are you sure you want to leave?",
@@ -6364,7 +6364,12 @@
         "Printable, exportable report"
       ],
       "boton": "See the school pilot",
-      "demo": "See the dashboard demo"
+      "demo": "See the dashboard demo",
+      "panel": {
+        "estudiantes": "students",
+        "alDia": "on track",
+        "precision": "accuracy"
+      }
     },
     "faq": {
       "etiqueta": "FAQ",

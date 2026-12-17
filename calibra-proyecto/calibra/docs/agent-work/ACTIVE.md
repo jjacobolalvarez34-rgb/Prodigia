@@ -441,3 +441,8 @@ Estado: COMPLETO (ver cierre abajo). Excepción de paridad PENDIENTE: solo web (
 - CONSTRUÍ: ruta pública `src/app/[locale]/ganale-al-modelo/` (modo público de 3 manos con números aleatorios comunes y modo presentador `?modo=mesa`), lógica pura en `src/lib/ganaleModelo/` (valor de la mano, π* exacto por recursión de Bellman, crupier S17, manos comunes, Hi-Lo, estado del modo mesa), piezas en `src/components/ganaleModelo/` (paño, cartas de Naipia con repartida y volteo, ficha, banner), banner en la presentación pública y en el inicio con sesión, textos es/en (`GanaleModelo`).
 - π* no se copió de `politica_blackjack.json` (no llegó con el encargo): se calcula en código con las mismas reglas. Coincide con los valores del encargo (duro 16 contra 7: plantarse −48, pedir −41 por cada 100 manos; valor del juego −4.7 por cada 100). Si llega el JSON, comparar.
 - VERIFICADO CON TEST: 29 pruebas nuevas (todas las del encargo) y la suite completa (3222). tsc y eslint limpios.
+
+### CLAIM: Imagen de Prodigia web → app, por partes (docs/rediseno/PLAN_IMAGEN_WEB_Y_APP.md) · claude · 2026-12-17
+Estado: EN CURSO
+Áreas tocadas: pantallas públicas y de juego de la web, luego `mobile/`; una parte por commit, el usuario aprueba o se revierte.
+- Parte 1 (textos y enlaces): VERIFICADO POR CÓDIGO — tsc 0, eslint 0 en los archivos tocados, claves i18n ok, vitest landing 12/12.
