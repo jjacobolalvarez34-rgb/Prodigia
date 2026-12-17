@@ -35,6 +35,15 @@ const enCliente = () => true;
 const enServidor = () => false;
 const ocultoPorElUsuario = () => Number(leer(CLAVE_OCULTO) ?? 0) > Date.now();
 
+// 2026-12-17: arriba de la página el sticker se ve completo; en cuanto bajas queda solo
+// el ícono, para no tapar el contenido de cada sección.
+const UMBRAL_COMPACTO = 80;
+const alDesplazar = (avisar: () => void) => {
+  window.addEventListener("scroll", avisar, { passive: true });
+  return () => window.removeEventListener("scroll", avisar);
+};
+const bajoElUmbral = () => window.scrollY > UMBRAL_COMPACTO;
+
 // Sticker en la esquina («¡Ya hay app!») y anuncio de la app de Android. El
 // anuncio se abre solo UNA vez, en la portada; después, desde el sticker.
 // Dentro de la app nativa (o sin APK publicado) no se muestra nada.
@@ -47,6 +56,7 @@ export default function StickerApp() {
 
   const nativo = montado && Capacitor.isNativePlatform();
   const ocultoGuardado = useSyncExternalStore(nada, ocultoPorElUsuario, enServidor);
+  const compacto = useSyncExternalStore(alDesplazar, bajoElUmbral, enServidor);
   const enJuego = RUTAS_SIN_STICKER.test(pathname);
   const visible = montado && !!URL_APK && !nativo && !enJuego && !oculto && !ocultoGuardado;
 
@@ -81,7 +91,7 @@ export default function StickerApp() {
           <button
             type="button"
             onClick={() => setAbierto(true)}
-            className="flex items-center gap-2.5 rounded-2xl border border-[rgba(148,160,214,0.22)] bg-[#10152A] py-2 pl-2 pr-3.5 text-left transition-transform hover:-translate-y-0.5"
+            className={`flex items-center gap-2.5 rounded-2xl border border-[rgba(148,160,214,0.22)] bg-[#10152A] text-left transition-transform hover:-translate-y-0.5 ${compacto ? "p-1.5" : "py-2 pl-2 pr-3.5"}`}
             style={{ boxShadow: "0 4px 0 #05070E, 0 14px 24px -12px rgba(0,0,0,0.8)" }}
             aria-label={`${t("sticker")} ${t("stickerSub")}`}
           >
@@ -97,22 +107,26 @@ export default function StickerApp() {
               <rect x="23" y="23" width="2" height="2.5" fill="#9B85FF" />
               <circle cx="25" cy="8" r="2.5" fill="#F3EEDB" />
             </svg>
-            <span className="flex flex-col leading-tight">
-              <span className="font-display text-sm font-bold text-white">{t("sticker")}</span>
-              <span className="text-[11px] font-semibold text-[#FFB627]">{t("stickerSub")}</span>
-            </span>
+            {!compacto && (
+              <span className="flex flex-col leading-tight">
+                <span className="font-display text-sm font-bold text-white">{t("sticker")}</span>
+                <span className="text-[11px] font-semibold text-[#FFB627]">{t("stickerSub")}</span>
+              </span>
+            )}
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              guardar(CLAVE_OCULTO, String(Date.now() + SIETE_DIAS));
-              setOculto(true);
-            }}
-            className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full border border-[rgba(148,160,214,0.3)] bg-[#080B15] text-[10px] text-white/80 hover:text-white"
-            aria-label={t("ocultar")}
-          >
-            ✕
-          </button>
+          {!compacto && (
+            <button
+              type="button"
+              onClick={() => {
+                guardar(CLAVE_OCULTO, String(Date.now() + SIETE_DIAS));
+                setOculto(true);
+              }}
+              className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full border border-[rgba(148,160,214,0.3)] bg-[#080B15] text-[10px] text-white/80 hover:text-white"
+              aria-label={t("ocultar")}
+            >
+              ✕
+            </button>
+          )}
         </div>
       )}
 
