@@ -25,7 +25,7 @@ Empezado el 2026-12-17. Parte de la revisión del usuario (`REVISION_PAGINA_POR_
 | 8 | Perfil y Recompensas | Nombre del perfil (propio y público) en tubo de neón: el color elegido en el halo y el centro casi blanco; las animaciones con degradé o neón propio y los fondos de perfil claros quedan igual (`lib/nombreNeon.ts`). Calendario: letra de 12–14 px, el día de hoy encendido e íconos de trazo en vez de emojis. | Hecha (7f981938) |
 | 9 | Rankeds y Clanes | Rankeds: la temporada y el minievento van en una sola franja fina de dos renglones arriba de las pestañas (antes, dos carteles apilados). Clanes: la barra de guerra son dos tubos de neón del color de cada clan que se encuentran en una chispa; nombres en tubo, legibles aunque el color sea oscuro; cartel con halo. | Hecha, por revisar |
 | 10 | Social | Darle el carácter de la marca, completo. | Aprobada |
-| 11 | Tienda | «El Bazar» pasa a la Noche: ambiente de tienda de neón nocturna. | Aprobada |
+| 11 | Tienda | «El Bazar» de noche: fondo nocturno, el nombre en letrero de neón rosa, cada estante con su nombre en neón del color de la sección y un tubo debajo, artículos en tarjetas oscuras, lo elegido encendido en violeta. Emojis de las ayudas, candados, trofeo y etiqueta cambiados por íconos dibujados. El botón «Comprar por…» ya no anima letra por letra (se cortaba). | Hecha, por revisar |
 | 12 | Partida | La partida no se toca (decisión del usuario, 2026-12-17). | Cancelada |
 | 13 | Lo que no se revisó | Resultado de partida, duelo/ranked, los demás mundos y todo en 375 px. | Aprobada |
 
