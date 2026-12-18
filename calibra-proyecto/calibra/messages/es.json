@@ -2345,7 +2345,7 @@
       "titulo": "¡Doble experiencia en {mundo}!",
       "descripcion": "Hoy cada acierto en {mundo} vale el doble de Exp. Termina a la medianoche (UTC).",
       "ir": "Jugar",
-      "eyebrow": "Doble experiencia · hoy",
+      "eyebrow": "Doble Exp · hoy",
       "x2": "x2 Exp"
     }
   },
