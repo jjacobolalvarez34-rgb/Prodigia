@@ -12,6 +12,7 @@ import { escucharPresencia, misAmigos, misConversaciones, responderSolicitud, so
 import { mensajeError, supabase } from "~/lib/supabase";
 import { mostrarAviso } from "~/ui/Aviso";
 import Boton3D from "~/ui/Boton3D";
+import Ciudad from "~/ui/Ciudad";
 import VistaClan from "~/ui/clan/VistaClan";
 import Bandera from "~/ui/clan/Bandera";
 import RetarAmigo from "~/ui/RetarAmigo";
@@ -23,6 +24,8 @@ import Segmentos from "~/ui/Segmentos";
 import Tarjeta from "~/ui/Tarjeta";
 import Texto from "~/ui/Texto";
 import { color, fuente } from "~/tema";
+
+const CIAN = "#5DE4FF";
 
 type Seccion = "inicio" | "amigos" | "mensajes" | "clan";
 
@@ -168,6 +171,10 @@ export default function Social() {
   return (
     <View style={{ flex: 1 }}>
       <PantallaPestana>
+        <View style={styles.cabecera}>
+          <Ciudad semilla="social" acento={CIAN} alto={88} radio={18} sinAvion />
+          <Texto style={styles.tituloNeon}>Social</Texto>
+        </View>
         <Segmentos<Seccion>
           opciones={[
             { id: "inicio", titulo: "Inicio", insignia: solicitudes.length },
@@ -290,6 +297,8 @@ const styles = StyleSheet.create({
   accion: { width: 34, height: 30, borderRadius: 10, backgroundColor: "rgba(0,0,0,0.4)", borderWidth: 1, borderColor: "rgba(255,255,255,0.18)", alignItems: "center", justifyContent: "center" },
   botonRedondo: { width: 38, height: 38, borderRadius: 19, backgroundColor: color.surface1, borderWidth: 1, borderColor: color.border, alignItems: "center", justifyContent: "center" },
   titulo: { fontFamily: fuente.display },
+  cabecera: { height: 88, borderRadius: 18, borderWidth: 1, borderColor: CIAN + "66", overflow: "hidden", justifyContent: "flex-start", boxShadow: `0 0 18px ${CIAN}33` },
+  tituloNeon: { position: "absolute", left: 16, top: 12, fontFamily: fuente.display, fontSize: 28, color: "#EFFCFF", textShadowColor: CIAN, textShadowRadius: 12, textShadowOffset: { width: 0, height: 0 } },
 });
 
 export { default as ErrorBoundary } from "~/ui/PantallaError";
