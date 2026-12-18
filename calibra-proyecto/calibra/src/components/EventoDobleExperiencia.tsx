@@ -8,7 +8,7 @@ const ORO = "#FFB627";
 // Cartel del evento del día en la portada: qué mundo da doble experiencia hoy
 // (src/lib/eventos/dobleExperiencia.ts; la base duplica la Exp, 0247). En la app es
 // el paquete que cae en paracaídas sobre esa ciudad. Va como franja, igual que los
-// demás avisos del Inicio (franjaAviso.tsx).
+// demás avisos del Inicio (tarjeta de franjaAviso.tsx).
 export default async function EventoDobleExperiencia() {
   const t = await getTranslations("Componentes.eventoDobleExperiencia");
   const tMundos = await getTranslations("Mundos.nombres");
@@ -23,7 +23,7 @@ export default async function EventoDobleExperiencia() {
         acento={ORO}
         derecha={
           <>
-            <span className="hidden shrink-0 rounded-full bg-white/10 px-2.5 py-1 font-mono text-[11px] font-bold min-[380px]:inline">{t("x2")}</span>
+            <span className="hidden shrink-0 rounded-full bg-white/10 px-2 py-0.5 font-mono text-[10px] font-bold sm:inline">{t("x2")}</span>
             <BotonFranja acento={ORO}>{t("ir")}</BotonFranja>
           </>
         }

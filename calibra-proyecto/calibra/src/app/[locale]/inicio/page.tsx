@@ -96,9 +96,9 @@ export default async function InicioJugadorPage() {
           </div>
         </div>
 
-        {/* Los avisos del día en una sola tira, todos con la misma forma (imagen parte 4). */}
-        <section className="flex flex-col gap-2 rounded-3xl border border-white/[0.06] bg-white/[0.015] p-2.5" aria-label={t("avisos")}>
-          <p className="px-1 font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-texto-secundario">{t("avisos")}</p>
+        {/* Los avisos del día como tarjetas iguales, en dos filas (imagen parte 4). */}
+        <section className="grid grid-cols-3 gap-2 rounded-3xl border border-white/[0.06] bg-white/[0.015] p-2.5" aria-label={t("avisos")}>
+          <p className="col-span-full px-1 font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-texto-secundario">{t("avisos")}</p>
           <CartelAlineacion invitado={user.is_anonymous} />
           <CartelTemporada />
           <MinieventoInicio />

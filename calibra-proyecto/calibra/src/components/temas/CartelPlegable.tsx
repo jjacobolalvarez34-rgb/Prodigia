@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { CLASE_FRANJA, ContenidoFranja, estiloFranja } from "./franjaAviso";
 
 // Carteles de evento del Inicio minimizados (pedido del 2026-10-28): por defecto se ven
-// como una franja compacta (dibujo, nombre y contador) para que «jugar» quede a un
+// como una tarjeta compacta (dibujo, nombre y contador; franjaAviso.tsx) para que «jugar» quede a un
 // clic; al tocarla se abre el cartel completo, y se puede volver a minimizar. Si el
 // jugador lo deja abierto, se recuerda por evento (en este navegador). Igual en la app
 // (mobile/src/ui/temas/CartelPlegable.tsx).
@@ -92,7 +92,7 @@ function Cartel({ id, franja, children }: { id: string; franja: FranjaCartel; ch
   return (
     <AnimatePresence initial={false} mode="wait">
       {abierto ? (
-        <motion.div key="abierto" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.28, ease: SUAVE }} className="relative -m-2 overflow-hidden p-2">
+        <motion.div key="abierto" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.28, ease: SUAVE }} className="relative col-span-full -m-2 overflow-hidden p-2">
           {children}
           <button
             type="button"
@@ -106,7 +106,7 @@ function Cartel({ id, franja, children }: { id: string; franja: FranjaCartel; ch
           </button>
         </motion.div>
       ) : (
-        <motion.div key="franja" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2, ease: SUAVE }} className="-m-2 overflow-hidden p-2">
+        <motion.div key="franja" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2, ease: SUAVE }} className="-m-2 h-full overflow-hidden p-2">
           <button
             type="button"
             onClick={() => guardar(id, true)}
@@ -121,17 +121,17 @@ function Cartel({ id, franja, children }: { id: string; franja: FranjaCartel; ch
               titulo={franja.titulo}
               acento={franja.acento}
               marca={!!franja.pendiente}
+              esquina={<Chevron className="mt-0.5 h-4 w-4 shrink-0 text-white/70 transition-transform group-hover:translate-y-0.5" />}
               derecha={
                 franja.pendiente ? (
-                  <span className="shrink-0 rounded-full border px-2.5 py-1 font-mono text-[11px] font-bold" style={{ borderColor: `${franja.acento}99`, color: franja.acento, background: `${franja.acento}1a` }}>
+                  <span className="max-w-full truncate rounded-full border px-2 py-0.5 font-mono text-[10px] font-bold" style={{ borderColor: `${franja.acento}99`, color: franja.acento, background: `${franja.acento}1a` }}>
                     {franja.pendiente}
                   </span>
                 ) : (
-                  franja.detalle && <span className="hidden shrink-0 rounded-full bg-white/10 px-2.5 py-1 font-mono text-[11px] font-bold tabular-nums empty:hidden min-[380px]:inline">{franja.detalle}</span>
+                  franja.detalle && <span className="max-w-full truncate rounded-full bg-white/10 px-2 py-0.5 font-mono text-[10px] font-bold tabular-nums empty:hidden">{franja.detalle}</span>
                 )
               }
             />
-            <Chevron className="h-4 w-4 shrink-0 text-white/70 transition-transform group-hover:translate-y-0.5" />
           </button>
         </motion.div>
       )}
