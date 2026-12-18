@@ -8,7 +8,6 @@ import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import type { ArithmeticProblemType } from "@/types/database";
 import RangoBadge from "@/components/RangoBadge";
-import TemporadaActual from "@/components/rankeds/TemporadaActual";
 import InsigniaRango from "@/components/InsigniaRango";
 import GlareHover from "@/components/reactbits/GlareHover";
 import BorderGlow from "@/components/reactbits/BorderGlow";
@@ -279,8 +278,6 @@ function MiCompetitivo({
   return (
     <div className="flex flex-col gap-5">
       <DuelosPendientes pendientes={pendientes} />
-
-      <TemporadaActual />
 
       <div className="flex flex-col items-center gap-1 rounded-2xl border-2 border-primario/30 bg-primario/5 px-6 py-6 text-center">
         {/* Insignia del rango: las Torres (2026-10-12), que reemplazan a los estandartes PNG. */}

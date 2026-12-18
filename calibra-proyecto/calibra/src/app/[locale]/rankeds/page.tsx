@@ -1,4 +1,5 @@
 import MinieventoRanked from "@/components/temas/MinieventoRanked";
+import TemporadaActual from "@/components/rankeds/TemporadaActual";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
@@ -35,8 +36,12 @@ export default async function RankedsPage({ searchParams }: Props) {
   return (
     <>
       <Header autenticado />
+      {/* Temporada y minievento en una sola franja fina (imagen parte 9): menos peso antes del contenido. */}
       <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
-        <MinieventoRanked />
+        <div className="mt-6 flex flex-col divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] empty:hidden">
+          <TemporadaActual />
+          <MinieventoRanked />
+        </div>
       </div>
       <RankedsClient
         miElo={profile.elo_rating ?? 800}

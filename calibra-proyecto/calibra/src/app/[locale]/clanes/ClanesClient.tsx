@@ -609,6 +609,15 @@ function SinClanView({
   );
 }
 
+// El color de cada clan como tubo de neón: centro claro y halo de su color, legible
+// aunque el estandarte sea oscuro.
+function textoTubo(c: string) {
+  return { color: `color-mix(in oklab, ${c} 55%, #ffffff)`, textShadow: `0 0 8px ${c}` };
+}
+function barraTubo(c: string) {
+  return { background: `linear-gradient(180deg, color-mix(in oklab, ${c} 45%, #ffffff), ${c})`, boxShadow: `0 0 10px ${c}, 0 0 2px ${c}` };
+}
+
 function CartelGuerra({ clan, guerra, ultimaGuerra }: { clan: MiClan; guerra: EstadoGuerra; ultimaGuerra: UltimaGuerra | null }) {
   const t = useTranslations("Clanes.guerra");
   const [ahora, setAhora] = useState(() => Date.now());
@@ -634,8 +643,11 @@ function CartelGuerra({ clan, guerra, ultimaGuerra }: { clan: MiClan; guerra: Es
   const vaGanando = guerra.situacion === "lidera" || guerra.situacion === "solo";
   return (
     <div
-      className="flex flex-col gap-3 rounded-2xl border-2 bg-surface px-5 py-4"
-      style={{ borderColor: vaGanando ? "var(--logro, #FFB627)" : `${clan.color_estandarte}77` }}
+      className="flex flex-col gap-3 rounded-2xl border bg-[#0B0E1A] px-5 py-4"
+      style={{
+        borderColor: vaGanando ? "var(--logro, #FFB627)" : `${clan.color_estandarte}88`,
+        boxShadow: `0 0 20px -10px ${vaGanando ? "var(--logro, #FFB627)" : clan.color_estandarte}`,
+      }}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-display text-sm font-bold uppercase tracking-wide text-foreground">{t("titulo")}</h3>
@@ -644,17 +656,19 @@ function CartelGuerra({ clan, guerra, ultimaGuerra }: { clan: MiClan; guerra: Es
       {rival && (
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between gap-3 text-sm font-bold">
-            <span className="font-mono" style={{ color: clan.color_estandarte }}>
+            <span className="font-mono" style={textoTubo(clan.color_estandarte)}>
               {clan.tag ? `[${clan.tag}]` : clan.nombre} {n(guerra.miXp)}
             </span>
             <span className="text-xs font-semibold uppercase text-texto-secundario">vs</span>
-            <span className="truncate font-mono" style={{ color: rival.color_estandarte }}>
+            <span className="truncate font-mono" style={textoTubo(rival.color_estandarte)}>
               {n(rival.xp_semana)} {nombreRival}
             </span>
           </div>
-          <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-foreground/10">
-            <div className="h-full transition-all" style={{ width: `${miPct}%`, background: clan.color_estandarte }} />
-            <div className="h-full flex-1" style={{ background: rival.color_estandarte }} />
+          {/* Dos tubos de neón, uno por clan, que se encuentran en una chispa (imagen parte 9). */}
+          <div className="relative flex h-2.5 w-full items-center gap-1 py-px">
+            <div className="h-full rounded-full transition-all" style={{ width: `${miPct}%`, ...barraTubo(clan.color_estandarte) }} />
+            <div className="h-full flex-1 rounded-full" style={barraTubo(rival.color_estandarte)} />
+            <span className="pointer-events-none absolute top-1/2 h-3.5 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_8px_2px_rgba(255,255,255,0.7)] transition-all" style={{ left: `${miPct}%` }} />
           </div>
         </div>
       )}
