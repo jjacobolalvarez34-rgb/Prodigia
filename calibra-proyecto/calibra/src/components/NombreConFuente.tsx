@@ -10,6 +10,7 @@ import {
 } from "@/types/database";
 import Shuffle from "@/components/reactbits/Shuffle";
 import DecryptedText from "@/components/reactbits/DecryptedText";
+import { estiloNombreNeon } from "@/lib/nombreNeon";
 
 interface Props {
   nombre: string | null;
@@ -30,6 +31,8 @@ interface Props {
   // a texto plano para esas 2 animaciones, nunca monta 20 instancias de
   // GSAP por accidente.
   permitirEfectosPesados?: boolean;
+  // Perfil sobre fondo oscuro: el nombre como tubo de neón (lib/nombreNeon.ts).
+  neon?: boolean;
 }
 
 // Pedido en vivo (2026-09-15): mismo criterio que NombreEditable.tsx —
@@ -41,12 +44,12 @@ const AUTOREPLAY_MS = 2600;
 // a la clase Tailwind real — usado en perfil, ranking y feed para que la
 // tipografía comprada se vea en todos lados sin duplicar el mapeo.
 // Fase 10: mismo criterio para profiles.animacion_nombre.
-export default function NombreConFuente({ nombre, fuente, animacion, color, className = "", permitirEfectosPesados = false }: Props) {
+export default function NombreConFuente({ nombre, fuente, animacion, color, className = "", permitirEfectosPesados = false, neon = false }: Props) {
   const t = useTranslations("Componentes");
   const claseFuente = FUENTE_NOMBRE_CLASS[fuente ?? "default"] ?? "";
   const claseAnimacion = ANIMACION_NOMBRE_CLASS[animacion ?? "ninguna"] ?? "";
   const texto = nombre ?? t("nombreConFuente.jugador");
-  const estiloColor = color ? { color } : undefined;
+  const estiloColor = neon ? estiloNombreNeon(color, animacion) : color ? { color } : undefined;
 
   if (permitirEfectosPesados && animacion && ANIMACIONES_PESADAS.has(animacion)) {
     if (animacion === "shuffle") {

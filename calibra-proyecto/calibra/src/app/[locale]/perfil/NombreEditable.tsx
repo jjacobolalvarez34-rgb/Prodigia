@@ -1,5 +1,6 @@
 "use client";
 
+import { estiloNombreNeon } from "@/lib/nombreNeon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -75,7 +76,8 @@ export default function NombreEditable({ nombreActual, fuente, animacion, claro 
     const claseFuente = FUENTE_NOMBRE_CLASS[fuente ?? "default"] ?? "";
     const texto = nombreActual ?? t("nombreEditable.jugador");
     const claseTexto = claro ? "text-white" : "text-foreground";
-    const estiloColor = color ? { color } : undefined;
+    // Sobre fondo oscuro, el nombre va en neón (imagen parte 8); sobre un fondo de perfil claro, como antes.
+    const estiloColor = claro ? (color ? { color } : undefined) : estiloNombreNeon(color, animacion);
     // Perfil propio: único lugar (junto al perfil público) con UN
     // nombre en pantalla — acá sí se permite montar el componente
     // pesado de shuffle/decrypted en vez de la clase CSS liviana. Ver

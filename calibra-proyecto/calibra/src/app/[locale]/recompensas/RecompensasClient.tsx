@@ -1,5 +1,6 @@
 "use client";
 
+import IconoTrazo from "@/components/IconoTrazo";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -232,10 +233,26 @@ export default function RecompensasClient({ invitado, plan }: { invitado: boolea
             const hecho = !!calendario && (calendario.reclamado_hoy ? p.dia <= calendario.dia : p.dia < calendario.dia);
             const hoy = !!calendario && p.dia === calendario.dia;
             return (
-              <div key={p.dia} className={`flex flex-col items-center gap-1 rounded-xl border px-1 py-2 text-center ${hoy ? "border-logro bg-logro/10" : "border-border bg-surface-2"} ${hecho ? "opacity-55" : ""}`}>
-                <span className="text-[10px] font-bold uppercase text-texto-secundario">{t("calendario.dia", { n: p.dia })}</span>
-                <span className="text-lg">{hecho ? "✓" : p.premio === "chispas" ? "✦" : p.premio === "hielo" ? "🧊" : p.premio === "tiempo_extra" ? "⏱️" : "★"}</span>
-                <span className="text-[10px] leading-tight text-texto-secundario">{t(`calendario.premio.${p.premio}`, { n: p.cantidad })}</span>
+              <div
+                key={p.dia}
+                className={`flex flex-col items-center gap-1.5 rounded-xl border px-0.5 py-2.5 text-center sm:px-1.5 ${hoy ? "border-logro bg-logro/10 shadow-[0_0_16px_-4px_var(--logro)]" : "border-border bg-surface-2"} ${hecho ? "opacity-55" : ""}`}
+              >
+                <span className={`text-xs font-bold uppercase sm:text-sm ${hoy ? "text-logro" : "text-texto-secundario"}`}>{t("calendario.dia", { n: p.dia })}</span>
+                {/* Íconos de trazo en vez de emojis (imagen parte 8). */}
+                <span className={hecho ? "text-correcto" : "text-logro"} style={hecho ? undefined : { filter: "drop-shadow(0 0 4px var(--logro))" }}>
+                  {hecho ? (
+                    <IconoTrazo nombre="check" className="h-6 w-6" />
+                  ) : p.premio === "chispas" ? (
+                    <IconoTrazo nombre="rayo" className="h-6 w-6" />
+                  ) : p.premio === "hielo" ? (
+                    <IconoTrazo nombre="copo" className="h-6 w-6" />
+                  ) : p.premio === "tiempo_extra" ? (
+                    <IconoTrazo nombre="reloj" className="h-6 w-6" />
+                  ) : (
+                    <span className="text-xl leading-6">★</span>
+                  )}
+                </span>
+                <span className="text-[11px] font-medium leading-tight text-foreground/80 sm:text-xs">{t(`calendario.premio.${p.premio}`, { n: p.cantidad })}</span>
               </div>
             );
           })}

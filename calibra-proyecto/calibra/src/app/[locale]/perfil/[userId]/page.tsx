@@ -144,6 +144,7 @@ export default async function PerfilPublicoPage({ params }: Props) {
               animacion={perfil.animacion_nombre}
               color={perfil.color_nombre}
               permitirEfectosPesados
+              neon={!claro}
             />
           </h1>
           {perfil.titulo_nombre && (
