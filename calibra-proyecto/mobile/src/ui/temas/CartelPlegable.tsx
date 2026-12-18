@@ -8,6 +8,7 @@ import { vibrar } from "~/lib/efectos";
 import { useLiviano } from "~/lib/rendimiento";
 import { fuente } from "~/tema";
 import Texto, { SobreOscuro } from "../Texto";
+import { TarjetaAviso, useAnchoAviso } from "./tarjetaAviso";
 
 // Carteles de evento del Inicio minimizados (pedido del 2026-10-28, igual que la web,
 // calibra/src/components/temas/CartelPlegable.tsx): por defecto son una franja compacta
@@ -49,6 +50,9 @@ export interface FranjaCartel {
 
 export default function CartelPlegable({ id, franja, children }: { id: string; franja: FranjaCartel; children: ReactNode }) {
   const liviano = useLiviano();
+  // Dentro de la cuadrícula de avisos del Inicio (tarjetaAviso.tsx): minimizado es una
+  // tarjeta; abierto ocupa todo el ancho.
+  const anchoTarjeta = useAnchoAviso();
   const [abierto, setAbierto] = useState(() => memoria.get(id) ?? false);
 
   useEffect(() => {
@@ -74,7 +78,7 @@ export default function CartelPlegable({ id, franja, children }: { id: string; f
 
   const transicion = liviano ? undefined : LinearTransition.duration(260);
   return (
-    <Animated.View layout={transicion}>
+    <Animated.View layout={transicion} style={anchoTarjeta != null ? { width: abierto ? "100%" : anchoTarjeta } : undefined}>
       {abierto ? (
         <Animated.View key="abierto" entering={liviano ? undefined : FadeIn.duration(280)}>
           {children}
@@ -84,6 +88,29 @@ export default function CartelPlegable({ id, franja, children }: { id: string; f
         </Animated.View>
       ) : (
         <Animated.View key="franja" entering={liviano ? undefined : FadeIn.duration(220)}>
+          {anchoTarjeta != null ? (
+            <TarjetaAviso
+              icono={franja.icono}
+              eyebrow={franja.eyebrow}
+              titulo={franja.titulo}
+              acento={franja.acento}
+              colores={franja.colores}
+              borde={franja.borde}
+              marca={!!franja.pendiente}
+              etiqueta={`${franja.titulo}. Toca para ver el cartel`}
+              esquina={<Chevron />}
+              abajo={
+                franja.pendiente ? (
+                  <View style={[styles.pastilla, { alignSelf: "flex-start", borderWidth: 1, borderColor: `${franja.acento}99`, backgroundColor: `${franja.acento}1f` }]}>
+                    <Texto numberOfLines={1} style={{ fontFamily: fuente.cuerpoBold, fontSize: 10, color: franja.acento }}>{franja.pendiente}</Texto>
+                  </View>
+                ) : franja.detalle ? (
+                  <View style={[styles.pastilla, { alignSelf: "flex-start", maxWidth: "100%" }]}>{franja.detalle}</View>
+                ) : undefined
+              }
+              onPress={() => cambiar(true)}
+            />
+          ) : (
           <SobreOscuro>
             <Pressable
               onPress={() => cambiar(true)}
@@ -115,6 +142,7 @@ export default function CartelPlegable({ id, franja, children }: { id: string; f
               <Chevron />
             </Pressable>
           </SobreOscuro>
+          )}
         </Animated.View>
       )}
     </Animated.View>

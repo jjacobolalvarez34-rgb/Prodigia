@@ -18,6 +18,7 @@ import RepararRacha from "~/ui/RepararRacha";
 import CartelTemporada from "~/ui/temas/CartelTemporada";
 import CartelAlineacion from "~/ui/alineacion/CartelAlineacion";
 import CartelPlegable from "~/ui/temas/CartelPlegable";
+import { GrillaAvisos, PastillaAviso, TarjetaAviso } from "~/ui/temas/tarjetaAviso";
 import IconoEvento from "~/ui/temas/IconoEvento";
 import { sincronizar, useSinConexion } from "~/lib/sinConexion";
 import { mensajeError, supabase } from "~/lib/supabase";
@@ -27,7 +28,7 @@ import Barra from "~/ui/Barra";
 import Boton3D from "~/ui/Boton3D";
 import Ciudad from "~/ui/Ciudad";
 import Destacados, { type NovedadDestacada } from "~/ui/Destacados";
-import { IconoChispa, IconoCompetir, IconoLlama, IconoParacaidas } from "~/ui/Iconos";
+import { IconoChispa, IconoCompetir, IconoLlama, IconoParacaidas, IconoTrazo } from "~/ui/Iconos";
 import NumeroAnimado from "~/ui/NumeroAnimado";
 import { PantallaPestana, TituloSeccion } from "~/ui/Pantalla";
 import PrimerosPasos from "~/ui/PrimerosPasos";
@@ -144,6 +145,8 @@ export default function Hoy() {
         </Tarjeta>
       )}
 
+      {/* Los avisos del día como tarjetas iguales, en cuadrícula de tres (imagen parte 4, igual que la web). */}
+      <GrillaAvisos titulo="Hoy en Prodigia">
       <CartelAlineacion />
       <CartelTemporada />
       {temaHoy && celebracionDe(temaHoy)?.minievento && !["ranked", "amigos"].includes(celebracionDe(temaHoy)!.minievento.donde) && (
@@ -171,6 +174,23 @@ export default function Hoy() {
           </Tarjeta>
         </CartelPlegable>
       )}
+      {(() => {
+        const slugDoble = mundoDobleExperiencia();
+        const m = MUNDO_POR_SLUG[slugDoble];
+        const horas = Math.floor(msHastaFinDelEvento(ahora) / 3_600_000);
+        return (
+          <TarjetaAviso
+            icono={<IconoParacaidas tam={24} c={color.logro} />}
+            eyebrow="Doble Exp · hoy"
+            titulo={m.nombre}
+            acento={color.logro}
+            etiqueta={`Doble Exp en ${m.nombre}, termina en ${horas} h`}
+            abajo={<PastillaAviso acento={color.logro} relleno>Jugar</PastillaAviso>}
+            onPress={() => router.push(slugDoble === "numeria" || slugDoble === "geografia" ? `/${slugDoble}` : { pathname: "/[mundo]", params: { mundo: slugDoble } })}
+          />
+        );
+      })()}
+      </GrillaAvisos>
       {!esInvitado && <RepararRacha indice={indice++} />}
 
       {continuar && mundoContinuar && (
@@ -289,52 +309,36 @@ export default function Hoy() {
         </View>
       </Tarjeta>
 
-      {(() => {
-        const slugDoble = mundoDobleExperiencia();
-        const m = MUNDO_POR_SLUG[slugDoble];
-        const horas = Math.floor(msHastaFinDelEvento(ahora) / 3_600_000);
-        return (
-          <Tarjeta
-            indice={indice++}
-            acento={color.logro}
-            brillo={0.12}
-            onPress={() => router.push(slugDoble === "numeria" || slugDoble === "geografia" ? `/${slugDoble}` : { pathname: "/[mundo]", params: { mundo: slugDoble } })}
-          >
-            <View style={styles.fila}>
-              <IconoParacaidas tam={28} c={color.logro} />
-              <View style={{ flex: 1 }}>
-                <Texto v="micro" c={color.logro}>
-                  Evento de hoy · termina en {horas} h
-                </Texto>
-                <Texto v="h3">Doble Exp en {m.nombre}</Texto>
-              </View>
-            </View>
-          </Tarjeta>
-        );
-      })()}
 
       {!esInvitado && (
         <View style={styles.fila}>
           <View style={{ flex: 1 }}>
-            <Tarjeta indice={indice++} acento={color.logro} brillo={retos?.diario == null ? 0.18 : 0} onPress={() => router.push({ pathname: "/reto/[tipo]", params: { tipo: "diario" } })}>
-              <Texto v="h3">Reto diario</Texto>
-              <Texto v="nota">5 preguntas</Texto>
-              <Texto v="mono" tam={13} c={retos?.diario != null ? color.correcto : color.logro} style={{ marginTop: 8 }}>
-                {retos?.diario != null ? `HECHO ${retos.diario}/5 ✓` : "JUGAR →"}
-              </Texto>
-            </Tarjeta>
+            {/* Los retos con la forma de los avisos (imagen parte 5, igual que la web). */}
+            <TarjetaAviso
+              icono={<IconoTrazo nombre={retos?.diario != null ? "check" : "reloj"} tam={20} c={color.logro} />}
+              eyebrow="Hoy"
+              titulo="Reto diario"
+              acento={color.logro}
+              etiqueta={retos?.diario != null ? `Reto diario hecho: ${retos.diario} de 5` : "Reto diario: 5 preguntas"}
+              abajo={<PastillaAviso acento={retos?.diario != null ? color.correcto : color.logro} relleno>{retos?.diario != null ? `Hecho ${retos.diario}/5` : "Jugar"}</PastillaAviso>}
+              onPress={() => router.push({ pathname: "/reto/[tipo]", params: { tipo: "diario" } })}
+            />
           </View>
           <View style={{ flex: 1 }}>
-            <Tarjeta indice={indice++} onPress={() => router.push({ pathname: "/reto/[tipo]", params: { tipo: "semanal" } })}>
-              <Texto v="h3">Reto semanal</Texto>
-              <Texto v="nota">
-                <Texto v="mono" tam={13}>
-                  {retos?.semanal ?? 0}
-                </Texto>
-                /45
-              </Texto>
-              <Barra valor={(retos?.semanal ?? 0) / 45} estilo={{ marginTop: 10 }} />
-            </Tarjeta>
+            <TarjetaAviso
+              icono={<IconoTrazo nombre="grafico" tam={20} c="#9B85FF" />}
+              eyebrow="Esta semana"
+              titulo="Reto semanal"
+              acento="#9B85FF"
+              etiqueta={`Reto semanal: ${retos?.semanal ?? 0} de 45`}
+              abajo={
+                <View style={{ gap: 6 }}>
+                  <PastillaAviso acento="#9B85FF" relleno>{`${retos?.semanal ?? 0}/45`}</PastillaAviso>
+                  <Barra valor={(retos?.semanal ?? 0) / 45} />
+                </View>
+              }
+              onPress={() => router.push({ pathname: "/reto/[tipo]", params: { tipo: "semanal" } })}
+            />
           </View>
         </View>
       )}

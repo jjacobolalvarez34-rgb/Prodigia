@@ -32,6 +32,10 @@ Empezado el 2026-12-17. Parte de la revisión del usuario (`REVISION_PAGINA_POR_
 ## App (después de la web, en el mismo orden)
 Las mismas partes aprobadas en la web, llevadas a `mobile/` (paridad, `docs/PARIDAD_APP_WEB.md`): avisos y retos del Inicio, tarjetas de mundo con su ciudad, perfil, tienda y partida. Un commit por parte, igual que en la web.
 
+| # | Parte en la app | Qué cambia | Estado |
+|---|---|---|---|
+| 4–5 | Inicio: avisos y retos | Avisos (Alineación, festividad, minievento, doble Exp) como tarjetas de neón en cuadrícula de tres «Hoy en Prodigia» (`ui/temas/tarjetaAviso.tsx`; CartelPlegable cerrado es tarjeta y abierto ocupa todo el ancho); retos diario y semanal con la misma tarjeta. Se ve en el próximo APK. | Hecha, por revisar |
+
 ## Fuera de las partes
 - Efectos de Navidad visibles aunque el navegador pida menos movimiento: aprobado (22c3fedf).
 - Nieve más liviana (menos lag): sprites pre-dibujados, 30 cuadros por segundo, 70 % de copos, sin giro (a7e42775).
