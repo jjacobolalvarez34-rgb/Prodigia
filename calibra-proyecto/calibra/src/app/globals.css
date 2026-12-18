@@ -1345,3 +1345,31 @@ html[data-tema-claro] .particula-tema { filter: drop-shadow(0 0 1.5px rgba(20, 1
 .letrero-techo { opacity: 0.15; }
 [data-encendido="si"] .letrero-techo { animation: letrero-prende 1s steps(1, end) both; }
 [data-encendido="si"] .letrero-techo-falla { animation: letrero-prende 1s steps(1, end) both, letrero-falla 6.1s steps(1, end) 3s infinite; }
+
+/* Ciudad de las tarjetas de mundo (CiudadMundo.tsx): las luces están prendidas y cada
+   capa se apaga de vez en cuando con el ritmo de su mundo (--dur, --ret). Solo cambia
+   la opacidad de una capa entera: lo hace la tarjeta gráfica, sin redibujar. */
+@keyframes ciudad-apagon {
+  0%, 62%, 100% { opacity: 1; }
+  63%, 74% { opacity: 0; }
+}
+@keyframes ciudad-titileo {
+  0%, 80%, 100% { opacity: 1; }
+  81%, 83% { opacity: 0; }
+  86%, 87% { opacity: 0; }
+}
+@keyframes ciudad-letrero {
+  0%, 88%, 100% { opacity: 1; }
+  89%, 90% { opacity: 0.25; }
+  92%, 93% { opacity: 0.25; }
+}
+.ciudad-capa {
+  will-change: opacity;
+  animation-duration: var(--dur, 8s);
+  animation-delay: var(--ret, 0s);
+  animation-timing-function: steps(1, end);
+  animation-iteration-count: infinite;
+}
+.ciudad-apagon { animation-name: ciudad-apagon; }
+.ciudad-titileo { animation-name: ciudad-titileo; }
+.ciudad-letrero { animation-name: ciudad-letrero; }

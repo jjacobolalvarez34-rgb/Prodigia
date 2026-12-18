@@ -1,10 +1,10 @@
 import { Link } from "@/i18n/navigation";
-import type { ReactElement } from "react";
+import type { CSSProperties, ReactElement } from "react";
 import { getTranslations } from "next-intl/server";
 import { mundoDobleExperiencia } from "@/lib/eventos/dobleExperiencia";
 import { IconCandado } from "@/components/icons";
 import EsquinaFecha from "@/components/temas/EsquinaFecha";
-import { CiudadDeNoche, Estrellas, LetreroNeon } from "@/components/landing/neon";
+import CiudadMundo, { EstrellasMundo } from "@/components/CiudadMundo";
 import { NEON_MUNDO } from "@/lib/landing/rueda";
 
 interface Props {
@@ -24,9 +24,10 @@ interface Props {
 }
 
 // Noche de Prodigia (imagen parte 6, 2026-12-17): cada tarjeta es la ciudad de noche,
-// con la vibra de la portada: borde de tubo del neón del mundo, el nombre en letrero
-// que se enciende, estrellas y un horizonte con las ventanas y el glifo del mundo
-// (landing/neon.tsx). Bloqueada o próxima, el mismo tubo apagado.
+// con la vibra de la portada: borde de tubo del neón del mundo, el nombre en neón,
+// estrellas y un horizonte con las ventanas y el glifo del mundo (CiudadMundo.tsx: las
+// luces se apagan de vez en cuando con el patrón de cada mundo, sin trabar la página).
+// Bloqueada o próxima, el mismo tubo apagado.
 export default async function WorldCard({ nombre, descripcion, Icono, href, colorHex, proximamente, bloqueado }: Props) {
   const t = await getTranslations("Componentes");
   const slug = href.replace("/", "");
@@ -66,26 +67,27 @@ export default async function WorldCard({ nombre, descripcion, Icono, href, colo
 
   // Evento del día (src/lib/eventos/dobleExperiencia.ts): este mundo da el doble de Exp.
   const dobleExperiencia = mundoDobleExperiencia() === slug;
-  const horizonte = Array.from({ length: 10 }, () => luz);
   return (
     <Link
       href={href}
       className="group relative flex min-h-[220px] flex-col overflow-hidden rounded-2xl border bg-[#090C18] text-white transition-all duration-200 hover:-translate-y-1"
       style={{ borderColor: `${neon}77`, boxShadow: `0 0 22px -10px ${neon}, inset 0 0 22px -14px ${neon}` }}
     >
-      <Estrellas cantidad={14} />
+      <EstrellasMundo slug={slug} />
       <EsquinaFecha />
       <div className="relative flex flex-col gap-3 px-6 pt-6">
         <span className="flex h-11 w-11 items-center justify-center rounded-xl border bg-[#05060F]/60" style={{ borderColor: `${neon}88`, color: neon, filter: `drop-shadow(0 0 4px ${neon})` }}>
           <Icono className="h-5 w-5" />
         </span>
         <div>
-          <LetreroNeon texto={nombre} color={neon} className="font-display text-xl font-bold tracking-wide" semilla={nombre.length + 3} falla={nombre.length > 5 ? 2 : undefined} />
+          <p className="neon font-display text-xl font-bold tracking-wide" style={{ ["--n" as string]: neon } as CSSProperties}>
+            {nombre}
+          </p>
           <p className="mt-1 max-w-[92%] text-sm text-white/65">{descripcion}</p>
         </div>
       </div>
       <div className="relative mt-auto h-20 opacity-90 transition-opacity group-hover:opacity-100">
-        <CiudadDeNoche ciudades={horizonte} />
+        <CiudadMundo slug={slug} neon={neon} glifo={luz.glifo} />
       </div>
       {dobleExperiencia && (
         <span
