@@ -17,12 +17,13 @@ export default function TemporadaActual({ userId }: { userId: string | null }) {
   }, [userId]);
   const [n] = useState(() => temporadaRankedDe(Date.now()));
   return (
-    <Tarjeta acento={ORO} brillo={0.12} estilo={{ gap: 3, borderColor: conAlfa(ORO, 0.4) }}>
+    // Franja fina (imagen parte 9, igual que la web): menos peso antes del contenido.
+    <Tarjeta acento={ORO} relleno={10} estilo={{ gap: 2, borderColor: conAlfa(ORO, 0.4) }}>
       <Texto v="micro" c={ORO}>
         TEMPORADA {n}
       </Texto>
       <RelojFalta hasta={finTemporadaMs(n)} texto={(t) => `Termina en ${t}, al acabar la Gran Alineación`} />
-      <Texto v="nota" tam={12}>
+      <Texto v="nota" tam={11} numberOfLines={2}>
         En la Gran Alineación, ganar vale el doble de ELO y perder, la mitad. Al empezar la temporada nueva, quien pasó de Oro baja un poco.
       </Texto>
       {mejor && (

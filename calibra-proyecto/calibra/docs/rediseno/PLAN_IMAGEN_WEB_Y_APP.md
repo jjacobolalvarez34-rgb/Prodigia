@@ -38,6 +38,7 @@ Las mismas partes aprobadas en la web, llevadas a `mobile/` (paridad, `docs/PARI
 | 6 | Mundos | La app ya tenía la ciudad de neón en cada tarjeta; se agrega el nombre como letrero (halo del color de su ciudad). Emojis: la app ya no tiene decorativos (quedan ☆ y los emotes, cosmético). | Hecha, por revisar |
 | 7 | Cabecera | No aplica: la app usa pestañas abajo. | — |
 | 8 | Perfil y Recompensas | Nombre de la placa del perfil en tubo de neón (sin animación de color); calendario con letra de 12/11 (antes 10/9,5), el día de hoy encendido y ★ como en la web. | Hecha, por revisar |
+| 9 | Rankeds y Clanes | Temporada de Rankeds como franja fina (menos relleno, sin brillo, explicación corta); barra de guerra con dos tubos de neón del color de cada clan y una chispa, nombres con halo. | Hecha, por revisar |
 
 ## Fuera de las partes
 - Efectos de Navidad visibles aunque el navegador pida menos movimiento: aprobado (22c3fedf).

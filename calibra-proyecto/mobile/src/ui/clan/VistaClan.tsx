@@ -224,17 +224,19 @@ export default function VistaClan({ datos, miId, noLeidosClan, invitaciones, onC
           {guerra.rival && (
             <>
               <View style={[styles.entre, { marginTop: 8 }]}>
-                <Texto v="fuerte" tam={12} c={clan.color_estandarte}>
+                <Texto v="fuerte" tam={12} c="#F4F6FB" style={{ textShadowColor: clan.color_estandarte, textShadowRadius: 8, textShadowOffset: { width: 0, height: 0 } }}>
                   [{clan.tag ?? clan.nombre.slice(0, 3)}] {guerra.miXp.toLocaleString("es")}
                 </Texto>
                 <Texto v="nota">vs</Texto>
-                <Texto v="fuerte" tam={12} c={guerra.rival.color_estandarte}>
+                <Texto v="fuerte" tam={12} c="#F4F6FB" style={{ textShadowColor: guerra.rival.color_estandarte, textShadowRadius: 8, textShadowOffset: { width: 0, height: 0 } }}>
                   {guerra.rival.xp_semana.toLocaleString("es")} [{guerra.rival.tag ?? guerra.rival.nombre.slice(0, 3)}]
                 </Texto>
               </View>
-              <View style={styles.barraGuerra}>
-                <Barra valor={1} colores={[clan.color_estandarte, clan.color_estandarte]} alto={10} estilo={{ flex: Math.max(0.05, totalGuerra ? guerra.miXp / totalGuerra : 0.5), borderRadius: 0 }} />
-                <Barra valor={1} colores={[guerra.rival.color_estandarte, guerra.rival.color_estandarte]} alto={10} sinDestello estilo={{ flex: Math.max(0.05, totalGuerra ? guerra.rival.xp_semana / totalGuerra : 0.5), borderRadius: 0 }} />
+              {/* Dos tubos de neón, uno por clan, que se encuentran en una chispa (imagen parte 9, igual que la web). */}
+              <View style={styles.tubosGuerra}>
+                <View style={[styles.tubo, { flex: Math.max(0.05, totalGuerra ? guerra.miXp / totalGuerra : 0.5), backgroundColor: clan.color_estandarte, boxShadow: `0px 0px 10px ${clan.color_estandarte}` }]} />
+                <View style={styles.chispa} />
+                <View style={[styles.tubo, { flex: Math.max(0.05, totalGuerra ? guerra.rival.xp_semana / totalGuerra : 0.5), backgroundColor: guerra.rival.color_estandarte, boxShadow: `0px 0px 10px ${guerra.rival.color_estandarte}` }]} />
               </View>
             </>
           )}
@@ -403,6 +405,9 @@ function RankingClanes({ ranking, miClan }: { ranking: DatosClan["ranking"]; miC
 }
 
 const styles = StyleSheet.create({
+  tubosGuerra: { flexDirection: "row", alignItems: "center", gap: 3, marginTop: 8, height: 14 },
+  tubo: { height: 8, borderRadius: 4 },
+  chispa: { width: 4, height: 14, borderRadius: 2, backgroundColor: "#FFFFFF", boxShadow: "0px 0px 8px rgba(255,255,255,0.8)" },
   fila: { flexDirection: "row", alignItems: "center", gap: 8 },
   entre: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 8 },
   heroe: { height: 164, borderRadius: 20, overflow: "hidden", borderWidth: 1 },
@@ -423,7 +428,6 @@ const styles = StyleSheet.create({
   },
   casas: { position: "absolute", left: 10, right: 10, bottom: 8, flexDirection: "row", justifyContent: "space-around" },
   casa: { borderRadius: 14, borderWidth: 2, padding: 1, backgroundColor: "#2A2150", boxShadow: "0px 0px 10px rgba(255,138,61,0.5)" },
-  barraGuerra: { flexDirection: "row", height: 10, borderRadius: 999, overflow: "hidden", marginTop: 8 },
   badge: { minWidth: 22, height: 22, borderRadius: 11, paddingHorizontal: 6, backgroundColor: color.primario, alignItems: "center", justifyContent: "center" },
   miembro: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 7, borderBottomWidth: 1, borderBottomColor: color.border },
   rol: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 999 },
