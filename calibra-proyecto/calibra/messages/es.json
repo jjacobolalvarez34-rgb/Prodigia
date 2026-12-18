@@ -285,9 +285,9 @@
   "Social": {
     "amigos": "Amigos",
     "subtitulo": "Busca gente, acepta solicitudes y rétalos a duelo.",
-    "invitarSinCuenta": "✨ Invita a alguien a Prodigia",
+    "invitarSinCuenta": "Invita a alguien a Prodigia",
     "invitarSinCuentaDescripcion": "Para quien todavía no usa la app: quien se registre por este link queda agregado como tu amigo automáticamente, sin pedir ni aceptar solicitud.",
-    "invitarPorLink": "⚔️ Invitar a jugar ahora",
+    "invitarPorLink": "Invitar a jugar ahora",
     "invitarPorLinkDescripcion": "Para un duelo puntual, ya mismo: no hace falta que ya sean amigos en la app, alcanza con que abran el link.",
     "buscarPorNombre": "Buscar por nombre...",
     "buscar": "Buscar",
@@ -366,7 +366,7 @@
       "problemaMensaje": "armó un problema para ti:",
       "placeholderRespuesta": "Tu respuesta...",
       "botonResponder": "Responder",
-      "resultadoCorrecto": "¡Correcto! 🎉",
+      "resultadoCorrecto": "¡Correcto!",
       "resultadoIncorrecto": "No era — la respuesta era \"{respuesta}\"",
       "tituloProblemaPropio": "Arma tu propio problema",
       "placeholderPregunta": "Pregunta (ej: ¿Capital de Mongolia?)",
@@ -1318,10 +1318,10 @@
       "experienciaHoy": "Experiencia hoy",
       "sinDatos": "—",
       "repasemosEsto": "Repasemos esto",
-      "ningunoFallado": "Ninguno fallado — así se hace. 🎯",
+      "ningunoFallado": "Ninguno fallado — así se hace.",
       "sinRespuestas": "No alcanzaste a responder ninguna esta vez. Prueba de nuevo cuando quieras.",
       "incompletaSinErrores": "Te quedó incompleta, pero ninguna de las que respondiste estuvo mal. Prueba de nuevo cuando quieras.",
-      "boostActivo": "⚡ Boost activo — Chispas ×1.5 en esta partida",
+      "boostActivo": "Boost activo — Chispas ×1.5 en esta partida",
       "instrucciones": "Identifica el país en el mapa. 10 preguntas o 60 segundos.",
       "iniciarPartida": "Iniciar partida"
     },
@@ -1828,10 +1828,10 @@
       "precision": "Precisión",
       "experienciaHoy": "Experiencia hoy",
       "repasemosEsto": "Repasemos esto",
-      "ningunaFallada": "Ninguna fallada — así se hace. 🎯",
+      "ningunaFallada": "Ninguna fallada — así se hace.",
       "sinRespuestas": "No alcanzaste a responder ninguna esta vez. Prueba de nuevo cuando quieras.",
       "incompletaSinErrores": "Te quedó incompleta, pero ninguna de las que respondiste estuvo mal. Prueba de nuevo cuando quieras.",
-      "boostActivo": "⚡ Boost activo — Chispas ×1.5 en esta partida",
+      "boostActivo": "Boost activo — Chispas ×1.5 en esta partida",
       "preguntasOSegundos": "10 preguntas o 60 segundos, lo que llegue primero.",
       "iniciarPartida": "Iniciar partida"
     },
@@ -2136,7 +2136,7 @@
     "esRol": "Eres {rol}",
     "guerraGanada": "{n} {n, plural, one {guerra ganada} other {guerras ganadas}}",
     "expParaNivel": "{n} Exp para nivel {siguiente}",
-    "verMundo": "🗺️ Ver el Mundo de Clanes",
+    "verMundo": "Ver el Mundo de Clanes",
     "tuClan": "Tu clan",
     "vs": "vs",
     "misionTitulo": "Misión de la semana",
@@ -2267,8 +2267,8 @@
       "memorizando": "Memoriza esta secuencia..."
     },
     "apuestaResultado": {
-      "gano": "🎲 Doble o nada: ganaste — +{monto} Chispas",
-      "perdio": "🎲 Doble o nada: esta vez no — perdiste las {monto} Chispas apostadas"
+      "gano": "Doble o nada: ganaste — +{monto} Chispas",
+      "perdio": "Doble o nada: esta vez no — perdiste las {monto} Chispas apostadas"
     },
     "botonesFinPartida": {
       "otraPartida": "Otra partida",
@@ -2633,7 +2633,7 @@
       "noPudimosCerrar": "No pudimos cerrar la partida: {error}",
       "volver": "Volver",
       "rondaSerie": "Ronda {numero}/{total} · Historia",
-      "boostActivo": "⚡ Boost activo — Chispas ×1.5 en esta partida",
+      "boostActivo": "Boost activo — Chispas ×1.5 en esta partida",
       "instrucciones": "10 preguntas o 60 segundos, lo que llegue primero.",
       "iniciarPartida": "Iniciar partida",
       "ahiQuedo": "Resultado de la partida",
@@ -2642,7 +2642,7 @@
       "precision": "Precisión",
       "experienciaHoy": "Experiencia hoy",
       "repasemosEsto": "Repasemos esto",
-      "ningunoFallado": "Ninguna fallada — así se hace. 🎯",
+      "ningunoFallado": "Ninguna fallada — así se hace.",
       "sinRespuestas": "No alcanzaste a responder ninguna esta vez. Prueba de nuevo cuando quieras.",
       "incompletaSinErrores": "Te quedó incompleta, pero ninguna de las que respondiste estuvo mal. Prueba de nuevo cuando quieras."
     },
@@ -3001,11 +3001,11 @@
       "precision": "Precisión",
       "experienciaHoy": "Experiencia hoy",
       "repasemos": "Repasemos esto",
-      "ningunaFallada": "Ninguna fallada — así se hace. 🎯",
+      "ningunaFallada": "Ninguna fallada — así se hace.",
       "sinRespuestas": "No alcanzaste a responder ninguna esta vez. Prueba de nuevo cuando quieras.",
       "incompletaSinErrores": "Te quedó incompleta, pero ninguna de las que respondiste estuvo mal. Prueba de nuevo cuando quieras.",
       "iniciarPartida": "Iniciar partida",
-      "boostActivo": "⚡ Boost activo — Chispas ×1.5 en esta partida",
+      "boostActivo": "Boost activo — Chispas ×1.5 en esta partida",
       "instrucciones": "10 preguntas o 60 segundos, lo que llegue primero.",
       "rondaSerie": "Ronda {numero}/{total} · Melodía"
     },
@@ -3346,10 +3346,10 @@
       "precision": "Precisión",
       "experienciaHoy": "Experiencia hoy",
       "repasemosEsto": "Repasemos esto",
-      "ningunaFallada": "Ninguna fallada — así se hace. 🎯",
+      "ningunaFallada": "Ninguna fallada — así se hace.",
       "sinRespuestas": "No alcanzaste a responder ninguna esta vez. Prueba de nuevo cuando quieras.",
       "incompletaSinErrores": "Te quedó incompleta, pero ninguna de las que respondiste estuvo mal. Prueba de nuevo cuando quieras.",
-      "boostActivo": "⚡ Boost activo — Chispas ×1.5 en esta partida",
+      "boostActivo": "Boost activo — Chispas ×1.5 en esta partida",
       "preguntasSegundos": "10 preguntas o 60 segundos, lo que llegue primero.",
       "iniciarPartida": "Iniciar partida"
     },
@@ -3787,7 +3787,7 @@
       "errorConexion": "No pudimos conectar con el servidor. Prueba de nuevo.",
       "errorCerrarPartida": "No pudimos cerrar la partida: {error}",
       "volver": "Volver",
-      "boostActivo": "⚡ Boost activo — Chispas ×1.5 en esta partida",
+      "boostActivo": "Boost activo — Chispas ×1.5 en esta partida",
       "preguntasOSegundos": "10 preguntas o 60 segundos, lo que llegue primero.",
       "iniciarPartida": "Iniciar partida",
       "resumen": {
@@ -3797,7 +3797,7 @@
         "precision": "Precisión",
         "experienciaHoy": "Experiencia hoy",
         "repasemosEsto": "Repasemos esto",
-        "ningunoFallado": "Ninguna fallada — así se hace. 🎯",
+        "ningunoFallado": "Ninguna fallada — así se hace.",
         "sinRespuestas": "No alcanzaste a responder ninguna esta vez. Prueba de nuevo cuando quieras.",
         "incompletaSinErrores": "Te quedó incompleta, pero ninguna de las que respondiste estuvo mal. Prueba de nuevo cuando quieras."
       }
@@ -4058,7 +4058,7 @@
       "errorConexion": "No pudimos conectar con el servidor. Prueba de nuevo.",
       "errorCerrarPartida": "No pudimos cerrar la partida: {error}",
       "volver": "Volver",
-      "boostActivo": "⚡ Boost activo — Chispas ×1.5 en esta partida",
+      "boostActivo": "Boost activo — Chispas ×1.5 en esta partida",
       "preguntasOSegundos": "10 preguntas o 60 segundos, lo que llegue primero.",
       "iniciarPartida": "Iniciar partida",
       "resumen": {
@@ -4068,7 +4068,7 @@
         "precision": "Precisión",
         "experienciaHoy": "Experiencia hoy",
         "repasemosEsto": "Repasemos esto",
-        "ningunoFallado": "Ninguna fallada — así se hace. 🎯",
+        "ningunoFallado": "Ninguna fallada — así se hace.",
         "sinRespuestas": "No alcanzaste a responder ninguna esta vez. Prueba de nuevo cuando quieras.",
         "incompletaSinErrores": "Te quedó incompleta, pero ninguna de las que respondiste estuvo mal. Prueba de nuevo cuando quieras."
       }
@@ -4279,7 +4279,7 @@
       "errorConexion": "No pudimos conectar con el servidor. Prueba de nuevo.",
       "errorCerrarPartida": "No pudimos cerrar la partida: {error}",
       "volver": "Volver",
-      "boostActivo": "⚡ Boost activo — Chispas ×1.5 en esta partida",
+      "boostActivo": "Boost activo — Chispas ×1.5 en esta partida",
       "preguntasOSegundos": "10 preguntas o 60 segundos, lo que llegue primero.",
       "iniciarPartida": "Iniciar partida",
       "resumen": {
@@ -4289,7 +4289,7 @@
         "precision": "Precisión",
         "experienciaHoy": "Experiencia hoy",
         "repasemosEsto": "Repasemos esto",
-        "ningunoFallado": "Ninguna fallada — así se hace. 🎯",
+        "ningunoFallado": "Ninguna fallada — así se hace.",
         "sinRespuestas": "No alcanzaste a responder ninguna esta vez. Prueba de nuevo cuando quieras.",
         "incompletaSinErrores": "Te quedó incompleta, pero ninguna de las que respondiste estuvo mal. Prueba de nuevo cuando quieras."
       }
@@ -4422,7 +4422,7 @@
       "errorConexion": "No pudimos conectar con el servidor. Prueba de nuevo.",
       "errorCerrarPartida": "No pudimos cerrar la partida: {error}",
       "volver": "Volver",
-      "boostActivo": "⚡ Boost activo — Chispas ×1.5 en esta partida",
+      "boostActivo": "Boost activo — Chispas ×1.5 en esta partida",
       "preguntasOSegundos": "10 preguntas o 60 segundos, lo que llegue primero.",
       "iniciarPartida": "Iniciar partida",
       "resumen": {
@@ -4432,7 +4432,7 @@
         "precision": "Precisión",
         "experienciaHoy": "Experiencia hoy",
         "repasemosEsto": "Repasemos esto",
-        "ningunoFallado": "Ninguna fallada — así se hace. 🎯",
+        "ningunoFallado": "Ninguna fallada — así se hace.",
         "sinRespuestas": "No alcanzaste a responder ninguna esta vez. Prueba de nuevo cuando quieras.",
         "incompletaSinErrores": "Te quedó incompleta, pero ninguna de las que respondiste estuvo mal. Prueba de nuevo cuando quieras."
       }
@@ -4615,7 +4615,7 @@
       "errorConexion": "No pudimos conectar con el servidor. Prueba de nuevo.",
       "errorCerrarPartida": "No pudimos cerrar la partida: {error}",
       "volver": "Volver",
-      "boostActivo": "⚡ Boost activo — Chispas ×1.5 en esta partida",
+      "boostActivo": "Boost activo — Chispas ×1.5 en esta partida",
       "preguntasOSegundos": "10 preguntas o 60 segundos, lo que llegue primero.",
       "iniciarPartida": "Iniciar partida",
       "resumen": {
@@ -4625,7 +4625,7 @@
         "precision": "Precisión",
         "experienciaHoy": "Experiencia hoy",
         "repasemosEsto": "Repasemos esto",
-        "ningunoFallado": "Ninguna fallada — así se hace. 🎯",
+        "ningunoFallado": "Ninguna fallada — así se hace.",
         "sinRespuestas": "No alcanzaste a responder ninguna esta vez. Prueba de nuevo cuando quieras.",
         "incompletaSinErrores": "Te quedó incompleta, pero ninguna de las que respondiste estuvo mal. Prueba de nuevo cuando quieras."
       }
@@ -4854,7 +4854,7 @@
       "errorConexion": "No pudimos conectar con el servidor. Prueba de nuevo.",
       "errorCerrarPartida": "No pudimos cerrar la partida: {error}",
       "volver": "Volver",
-      "boostActivo": "⚡ Boost activo — Chispas ×1.5 en esta partida",
+      "boostActivo": "Boost activo — Chispas ×1.5 en esta partida",
       "preguntasOSegundos": "10 preguntas o 60 segundos, lo que llegue primero.",
       "iniciarPartida": "Iniciar partida",
       "resumen": {
@@ -4864,7 +4864,7 @@
         "precision": "Precisión",
         "experienciaHoy": "Experiencia hoy",
         "repasemosEsto": "Repasemos esto",
-        "ningunoFallado": "Ninguna fallada — así se hace. 🎯",
+        "ningunoFallado": "Ninguna fallada — así se hace.",
         "sinRespuestas": "No alcanzaste a responder ninguna esta vez. Prueba de nuevo cuando quieras.",
         "incompletaSinErrores": "Te quedó incompleta, pero ninguna de las que respondiste estuvo mal. Prueba de nuevo cuando quieras."
       }
@@ -5195,9 +5195,9 @@
       "titulo": "Emotes para tu rival"
     },
     "ayudas": {
-      "pista": "💡 Pista ×{n}",
-      "segunda": "🔁 2ª oportunidad ×{n}",
-      "segundaLista": "🛡️ 2ª oportunidad lista",
+      "pista": "Pista ×{n}",
+      "segunda": "2ª oportunidad ×{n}",
+      "segundaLista": "2ª oportunidad lista",
       "otraVez": "¡Segunda oportunidad! Inténtalo otra vez."
     },
     "tienda": {
@@ -5347,8 +5347,8 @@
         "etiquetaFugaz": "¡Estrella fugaz!",
         "piezaTuya": "Ya es tuya. Póntela desde la tienda.",
         "fugazNota": "1 de cada 5 constelaciones trae una.",
-        "alineacionCorto": "🪐 Gran Alineación ×2",
-        "nocheCorto": "🌙 De noche +20 %",
+        "alineacionCorto": "Gran Alineación ×2",
+        "nocheCorto": "De noche +20 %",
         "deCuantos": "{premio} · {n} de {total}"
       },
       "contador": {
@@ -5446,7 +5446,7 @@
       "errorConexion": "No pudimos conectar con el servidor. Prueba de nuevo.",
       "errorCerrarPartida": "No pudimos cerrar la partida: {error}",
       "volver": "Volver",
-      "boostActivo": "⚡ Boost activo — Chispas ×1.5 en esta partida",
+      "boostActivo": "Boost activo — Chispas ×1.5 en esta partida",
       "preguntasOSegundos": "10 preguntas o 60 segundos, lo que llegue primero.",
       "iniciarPartida": "Iniciar partida",
       "resumen": {
@@ -5456,7 +5456,7 @@
         "precision": "Precisión",
         "experienciaHoy": "Experiencia hoy",
         "repasemosEsto": "Repasemos esto",
-        "ningunoFallado": "Ninguna fallada — así se hace. 🎯",
+        "ningunoFallado": "Ninguna fallada — así se hace.",
         "sinRespuestas": "No alcanzaste a responder ninguna esta vez. Prueba de nuevo cuando quieras.",
         "incompletaSinErrores": "Te quedó incompleta, pero ninguna de las que respondiste estuvo mal. Prueba de nuevo cuando quieras."
       }

@@ -10,6 +10,7 @@ import CountUp from "@/components/CountUp";
 import type { Problem } from "@/lib/practica/problems";
 import { estadoResumenPartida } from "@/lib/practica/resumenPartida";
 import { IconCheck } from "@/components/icons";
+import IconoTrazo from "@/components/IconoTrazo";
 import BotonesFinPartida from "@/components/BotonesFinPartida";
 import type { DatosFinPartida } from "@/lib/partidas/compartir";
 import LogroBanner from "@/components/LogroBanner";
@@ -142,8 +143,8 @@ export default function SprintSummary({ resumen, errores, duelo, onOtraVez, volv
       </div>
 
       {resumen.metaAlcanzada && (
-        <div className="rounded-full bg-logro/20 px-4 py-1.5 text-sm font-medium text-foreground">
-          🎉 {t("rompisteTuMeta", { ganado: resumen.xpGanadoHoy, meta: resumen.metaXpDiaria })}
+        <div className="flex items-center gap-1.5 rounded-full border border-logro/60 bg-logro/10 px-4 py-1.5 text-sm font-medium text-foreground shadow-[0_0_16px_-6px_var(--logro)]">
+          <IconoTrazo nombre="corona" className="h-4 w-4 text-logro" /> {t("rompisteTuMeta", { ganado: resumen.xpGanadoHoy, meta: resumen.metaXpDiaria })}
         </div>
       )}
 
@@ -181,7 +182,7 @@ export default function SprintSummary({ resumen, errores, duelo, onOtraVez, volv
       ) : estadoResumen === "incompletaSinErrores" ? (
         <p className="text-sm text-texto-secundario">{t("incompletaSinErrores")}</p>
       ) : (
-        <p className="text-sm text-texto-secundario">{t("ningunoFallado")} 🎯</p>
+        <p className="flex items-center gap-1.5 text-sm text-texto-secundario"><IconCheck className="h-4 w-4 text-correcto" /> {t("ningunoFallado")}</p>
       )}
 
       <BotonesFinPartida onOtraVez={onOtraVez} volverHref={volverHref} compartir={compartir} />

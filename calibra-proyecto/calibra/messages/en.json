@@ -285,9 +285,9 @@
   "Social": {
     "amigos": "Friends",
     "subtitulo": "Find people, accept requests, and challenge them to a duel.",
-    "invitarSinCuenta": "✨ Invite someone to Prodigia",
+    "invitarSinCuenta": "Invite someone to Prodigia",
     "invitarSinCuentaDescripcion": "For someone who doesn't use the app yet: whoever signs up through this link gets added as your friend automatically, no request needed.",
-    "invitarPorLink": "⚔️ Invite to play now",
+    "invitarPorLink": "Invite to play now",
     "invitarPorLinkDescripcion": "For a one-off duel, right now: they don't have to be your friend in the app yet, just need to open the link.",
     "buscarPorNombre": "Search by name...",
     "buscar": "Search",
@@ -366,7 +366,7 @@
       "problemaMensaje": "made a problem for you:",
       "placeholderRespuesta": "Your answer...",
       "botonResponder": "Answer",
-      "resultadoCorrecto": "Correct! 🎉",
+      "resultadoCorrecto": "Correct!",
       "resultadoIncorrecto": "Not quite — the answer was \"{respuesta}\"",
       "tituloProblemaPropio": "Create your own problem",
       "placeholderPregunta": "Question (e.g. Capital of Mongolia?)",
@@ -1318,10 +1318,10 @@
       "experienciaHoy": "Experience today",
       "sinDatos": "—",
       "repasemosEsto": "Let's review this",
-      "ningunoFallado": "None missed — that's how it's done. 🎯",
+      "ningunoFallado": "None missed — that's how it's done.",
       "sinRespuestas": "You didn't get to answer any this time. Try again whenever you want.",
       "incompletaSinErrores": "You didn't finish this one, but none of your answers were wrong. Try again whenever you want.",
-      "boostActivo": "⚡ Boost active — Sparks ×1.5 on this match",
+      "boostActivo": "Boost active — Sparks ×1.5 on this match",
       "instrucciones": "Locate the country on the map. 10 questions or 60 seconds.",
       "iniciarPartida": "Start match"
     },
@@ -1828,10 +1828,10 @@
       "precision": "Accuracy",
       "experienciaHoy": "XP today",
       "repasemosEsto": "Let's review this",
-      "ningunaFallada": "Nothing missed — that's how it's done. 🎯",
+      "ningunaFallada": "Nothing missed — that's how it's done.",
       "sinRespuestas": "You didn't get to answer any this time. Try again whenever you want.",
       "incompletaSinErrores": "You didn't finish this one, but none of your answers were wrong. Try again whenever you want.",
-      "boostActivo": "⚡ Boost active — ×1.5 Chispas in this match",
+      "boostActivo": "Boost active — ×1.5 Chispas in this match",
       "preguntasOSegundos": "10 questions or 60 seconds, whichever comes first.",
       "iniciarPartida": "Start match"
     },
@@ -2136,7 +2136,7 @@
     "esRol": "You are {rol}",
     "guerraGanada": "{n} {n, plural, one {war won} other {wars won}}",
     "expParaNivel": "{n} Exp to level {siguiente}",
-    "verMundo": "🗺️ View the World of Clans",
+    "verMundo": "View the World of Clans",
     "tuClan": "Your clan",
     "vs": "vs",
     "misionTitulo": "Mission of the week",
@@ -2267,8 +2267,8 @@
       "memorizando": "Memorize this sequence..."
     },
     "apuestaResultado": {
-      "gano": "🎲 Double or nothing: you won — +{monto} Chispas",
-      "perdio": "🎲 Double or nothing: not this time — you lost the {monto} Chispas you bet"
+      "gano": "Double or nothing: you won — +{monto} Chispas",
+      "perdio": "Double or nothing: not this time — you lost the {monto} Chispas you bet"
     },
     "botonesFinPartida": {
       "otraPartida": "Play again",
@@ -2633,7 +2633,7 @@
       "noPudimosCerrar": "We couldn't close the match: {error}",
       "volver": "Back",
       "rondaSerie": "Round {numero}/{total} · History",
-      "boostActivo": "⚡ Boost active — Chispas ×1.5 on this match",
+      "boostActivo": "Boost active — Chispas ×1.5 on this match",
       "instrucciones": "10 questions or 60 seconds, whichever comes first.",
       "iniciarPartida": "Start match",
       "ahiQuedo": "Match result",
@@ -2642,7 +2642,7 @@
       "precision": "Accuracy",
       "experienciaHoy": "XP today",
       "repasemosEsto": "Let's review this",
-      "ningunoFallado": "Nothing missed — that's how it's done. 🎯",
+      "ningunoFallado": "Nothing missed — that's how it's done.",
       "sinRespuestas": "You didn't get to answer any this time. Try again whenever you want.",
       "incompletaSinErrores": "You didn't finish this one, but none of your answers were wrong. Try again whenever you want."
     },
@@ -3001,11 +3001,11 @@
       "precision": "Accuracy",
       "experienciaHoy": "Experience today",
       "repasemos": "Let's review this",
-      "ningunaFallada": "Nothing missed — that's how it's done. 🎯",
+      "ningunaFallada": "Nothing missed — that's how it's done.",
       "sinRespuestas": "You didn't get to answer any this time. Try again whenever you want.",
       "incompletaSinErrores": "You didn't finish this one, but none of your answers were wrong. Try again whenever you want.",
       "iniciarPartida": "Start game",
-      "boostActivo": "⚡ Boost active — Sparks ×1.5 this game",
+      "boostActivo": "Boost active — Sparks ×1.5 this game",
       "instrucciones": "10 questions or 60 seconds, whichever comes first.",
       "rondaSerie": "Round {numero}/{total} · Melody"
     },
@@ -3346,10 +3346,10 @@
       "precision": "Accuracy",
       "experienciaHoy": "Experience today",
       "repasemosEsto": "Let's review this",
-      "ningunaFallada": "None missed — that's how it's done. 🎯",
+      "ningunaFallada": "None missed — that's how it's done.",
       "sinRespuestas": "You didn't get to answer any this time. Try again whenever you want.",
       "incompletaSinErrores": "You didn't finish this one, but none of your answers were wrong. Try again whenever you want.",
-      "boostActivo": "⚡ Boost active — Sparks ×1.5 this game",
+      "boostActivo": "Boost active — Sparks ×1.5 this game",
       "preguntasSegundos": "10 questions or 60 seconds, whichever comes first.",
       "iniciarPartida": "Start game"
     },
@@ -3787,7 +3787,7 @@
       "errorConexion": "We couldn't connect to the server. Try again.",
       "errorCerrarPartida": "We couldn't close the game: {error}",
       "volver": "Back",
-      "boostActivo": "⚡ Boost active — Chispas ×1.5 this game",
+      "boostActivo": "Boost active — Chispas ×1.5 this game",
       "preguntasOSegundos": "10 questions or 60 seconds, whichever comes first.",
       "iniciarPartida": "Start game",
       "resumen": {
@@ -3797,7 +3797,7 @@
         "precision": "Accuracy",
         "experienciaHoy": "XP today",
         "repasemosEsto": "Let's review this",
-        "ningunoFallado": "None missed — that's how it's done. 🎯",
+        "ningunoFallado": "None missed — that's how it's done.",
         "sinRespuestas": "You didn't get to answer any this time. Try again whenever you want.",
         "incompletaSinErrores": "You didn't finish this one, but none of your answers were wrong. Try again whenever you want."
       }
@@ -4058,7 +4058,7 @@
       "errorConexion": "We couldn't connect to the server. Try again.",
       "errorCerrarPartida": "We couldn't close the game: {error}",
       "volver": "Back",
-      "boostActivo": "⚡ Boost active — Chispas ×1.5 this game",
+      "boostActivo": "Boost active — Chispas ×1.5 this game",
       "preguntasOSegundos": "10 questions or 60 seconds, whichever comes first.",
       "iniciarPartida": "Start game",
       "resumen": {
@@ -4068,7 +4068,7 @@
         "precision": "Accuracy",
         "experienciaHoy": "XP today",
         "repasemosEsto": "Let's review this",
-        "ningunoFallado": "None missed — that's how it's done. 🎯",
+        "ningunoFallado": "None missed — that's how it's done.",
         "sinRespuestas": "You didn't get to answer any this time. Try again whenever you want.",
         "incompletaSinErrores": "You didn't finish this one, but none of your answers were wrong. Try again whenever you want."
       }
@@ -4279,7 +4279,7 @@
       "errorConexion": "We couldn't connect to the server. Try again.",
       "errorCerrarPartida": "We couldn't close the game: {error}",
       "volver": "Back",
-      "boostActivo": "⚡ Boost active — Chispas ×1.5 this game",
+      "boostActivo": "Boost active — Chispas ×1.5 this game",
       "preguntasOSegundos": "10 questions or 60 seconds, whichever comes first.",
       "iniciarPartida": "Start game",
       "resumen": {
@@ -4289,7 +4289,7 @@
         "precision": "Accuracy",
         "experienciaHoy": "XP today",
         "repasemosEsto": "Let's review this",
-        "ningunoFallado": "None missed — that's how it's done. 🎯",
+        "ningunoFallado": "None missed — that's how it's done.",
         "sinRespuestas": "You didn't get to answer any this time. Try again whenever you want.",
         "incompletaSinErrores": "You didn't finish this one, but none of your answers were wrong. Try again whenever you want."
       }
@@ -4422,7 +4422,7 @@
       "errorConexion": "We couldn't connect to the server. Try again.",
       "errorCerrarPartida": "We couldn't close the game: {error}",
       "volver": "Back",
-      "boostActivo": "⚡ Boost active — Chispas ×1.5 this game",
+      "boostActivo": "Boost active — Chispas ×1.5 this game",
       "preguntasOSegundos": "10 questions or 60 seconds, whichever comes first.",
       "iniciarPartida": "Start game",
       "resumen": {
@@ -4432,7 +4432,7 @@
         "precision": "Accuracy",
         "experienciaHoy": "XP today",
         "repasemosEsto": "Let's review this",
-        "ningunoFallado": "None missed — that's how it's done. 🎯",
+        "ningunoFallado": "None missed — that's how it's done.",
         "sinRespuestas": "You didn't get to answer any this time. Try again whenever you want.",
         "incompletaSinErrores": "You didn't finish this one, but none of your answers were wrong. Try again whenever you want."
       }
@@ -4615,7 +4615,7 @@
       "errorConexion": "We couldn't connect to the server. Try again.",
       "errorCerrarPartida": "We couldn't close the game: {error}",
       "volver": "Back",
-      "boostActivo": "⚡ Boost active — Chispas ×1.5 this game",
+      "boostActivo": "Boost active — Chispas ×1.5 this game",
       "preguntasOSegundos": "10 questions or 60 seconds, whichever comes first.",
       "iniciarPartida": "Start game",
       "resumen": {
@@ -4625,7 +4625,7 @@
         "precision": "Accuracy",
         "experienciaHoy": "XP today",
         "repasemosEsto": "Let's review this",
-        "ningunoFallado": "None missed — that's how it's done. 🎯",
+        "ningunoFallado": "None missed — that's how it's done.",
         "sinRespuestas": "You didn't get to answer any this time. Try again whenever you want.",
         "incompletaSinErrores": "You didn't finish this one, but none of your answers were wrong. Try again whenever you want."
       }
@@ -4854,7 +4854,7 @@
       "errorConexion": "We couldn't reach the server. Try again.",
       "errorCerrarPartida": "We couldn't close the game: {error}",
       "volver": "Back",
-      "boostActivo": "⚡ Boost active — Sparks ×1.5 this game",
+      "boostActivo": "Boost active — Sparks ×1.5 this game",
       "preguntasOSegundos": "10 questions or 60 seconds, whichever comes first.",
       "iniciarPartida": "Start game",
       "resumen": {
@@ -4864,7 +4864,7 @@
         "precision": "Accuracy",
         "experienciaHoy": "Experience today",
         "repasemosEsto": "Let's review this",
-        "ningunoFallado": "None missed — nicely done. 🎯",
+        "ningunoFallado": "None missed — nicely done.",
         "sinRespuestas": "You didn't get to answer any this time. Try again whenever you want.",
         "incompletaSinErrores": "You didn't finish this one, but none of your answers were wrong. Try again whenever you want."
       }
@@ -5195,9 +5195,9 @@
       "titulo": "Emotes for your rival"
     },
     "ayudas": {
-      "pista": "💡 Hint ×{n}",
-      "segunda": "🔁 2nd chance ×{n}",
-      "segundaLista": "🛡️ 2nd chance ready",
+      "pista": "Hint ×{n}",
+      "segunda": "2nd chance ×{n}",
+      "segundaLista": "2nd chance ready",
       "otraVez": "Second chance! Try again."
     },
     "tienda": {
@@ -5347,8 +5347,8 @@
         "etiquetaFugaz": "Shooting star!",
         "piezaTuya": "It's yours. Equip it from the shop.",
         "fugazNota": "1 in 5 constellations brings one.",
-        "alineacionCorto": "🪐 Great Alignment ×2",
-        "nocheCorto": "🌙 At night +20%",
+        "alineacionCorto": "Great Alignment ×2",
+        "nocheCorto": "At night +20%",
         "deCuantos": "{premio} · {n} of {total}"
       },
       "contador": {
@@ -5446,7 +5446,7 @@
       "errorConexion": "We couldn't connect to the server. Try again.",
       "errorCerrarPartida": "We couldn't close the game: {error}",
       "volver": "Back",
-      "boostActivo": "⚡ Boost active — Chispas ×1.5 this game",
+      "boostActivo": "Boost active — Chispas ×1.5 this game",
       "preguntasOSegundos": "10 questions or 60 seconds, whichever comes first.",
       "iniciarPartida": "Start game",
       "resumen": {
@@ -5456,7 +5456,7 @@
         "precision": "Accuracy",
         "experienciaHoy": "XP today",
         "repasemosEsto": "Let's review this",
-        "ningunoFallado": "None missed — that's how it's done. 🎯",
+        "ningunoFallado": "None missed — that's how it's done.",
         "sinRespuestas": "You didn't get to answer any this time. Try again whenever you want.",
         "incompletaSinErrores": "You didn't finish this one, but none of your answers were wrong. Try again whenever you want."
       }
