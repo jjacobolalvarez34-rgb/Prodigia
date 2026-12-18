@@ -16,6 +16,8 @@ import CartelTemporada from "@/components/temas/CartelTemporada";
 import MinieventoInicio from "@/components/temas/MinieventoInicio";
 import CartelAlineacion from "@/components/alineacion/CartelAlineacion";
 import IconoTrazo from "@/components/IconoTrazo";
+import type { NombreTrazo } from "@/lib/iconosTrazo";
+import { BotonFranja, CLASE_FRANJA, ContenidoFranja, estiloFranja } from "@/components/temas/franjaAviso";
 import { aplicarCongelamientoSiHaceFalta } from "@/lib/practica/congelamientos";
 import { IconSuma, IconLogica, IconGeometria, IconLlama, IconCheck, IconQuimica, IconAnatomia, IconMelodia, IconTrigonometria, IconHistoria, IconCalculia, IconCircuitia, IconEstadistica, IconNaipia, IconCodia, IconDinamia, IconVitalia } from "@/components/icons";
 import { tieneMundo } from "@/lib/mundos/precios";
@@ -125,48 +127,39 @@ export default async function InicioJugadorPage() {
           />
         </section>
 
-        <div className="grid gap-3 sm:grid-cols-2" data-tour="inicio-retos">
-          <Link
+        {/* Los tres retos como tarjetas iguales en una fila, con la forma de los avisos (imagen parte 5). */}
+        <div className="grid grid-cols-3 gap-2" data-tour="inicio-retos">
+          <TarjetaReto
             href="/reto-diario"
-            className="flex items-center justify-between gap-4 rounded-2xl border border-logro/30 bg-logro/10 px-5 py-4 transition-colors hover:border-logro/50"
-          >
-            <div>
-              <p className="font-display text-sm font-bold text-foreground">{t("retoDiario")}</p>
-              <p className="text-xs text-texto-secundario">
-                {retoHoy ? t("retoDiarioHecho", { correctos: retoHoy.correctos }) : t("retoDiarioDescripcion")}
-              </p>
-            </div>
-            <span className="shrink-0 rounded-full bg-logro px-4 py-2 text-sm font-display font-semibold text-foreground">
-              {retoHoy ? t("ver") : t("jugar")}
-            </span>
-          </Link>
-          <Link
+            acento="#FFB627"
+            fondo="linear-gradient(160deg, #FFB62733, transparent 70%), #0B0A1A"
+            icono={retoHoy ? "check" : "reloj"}
+            eyebrow={t("retoEyebrow.diario")}
+            titulo={t("retoDiario")}
+            texto={retoHoy ? t("retoDiarioHecho", { correctos: retoHoy.correctos }) : t("retoDiarioDescripcion")}
+            boton={retoHoy ? t("ver") : t("jugar")}
+          />
+          <TarjetaReto
             href="/reto-semanal"
-            className="flex items-center justify-between gap-4 rounded-2xl border border-primario/30 bg-primario/10 px-5 py-4 transition-colors hover:border-primario/50"
-          >
-            <div>
-              <p className="font-display text-sm font-bold text-foreground">{t("retoSemanal")}</p>
-              <p className="text-xs text-texto-secundario">
-                {retoSemana ? t("retoSemanalHecho", { correctos: retoSemana.correctos }) : t("retoSemanalDescripcion")}
-              </p>
-            </div>
-            <span className="shrink-0 rounded-full bg-primario px-4 py-2 text-sm font-display font-semibold text-white">
-              {retoSemana ? t("ver") : t("jugar")}
-            </span>
-          </Link>
+            acento="#9B85FF"
+            fondo="linear-gradient(160deg, #7C5CFF40, transparent 70%), #0B0A1A"
+            icono={retoSemana ? "check" : "grafico"}
+            eyebrow={t("retoEyebrow.semanal")}
+            titulo={t("retoSemanal")}
+            texto={retoSemana ? t("retoSemanalHecho", { correctos: retoSemana.correctos }) : t("retoSemanalDescripcion")}
+            boton={retoSemana ? t("ver") : t("jugar")}
+          />
           {/* Reto de fin de semana (0281): sábado y domingo, premios en Cometas. */}
-          <Link
+          <TarjetaReto
             href="/reto-finde"
-            className="flex items-center justify-between gap-4 rounded-2xl border border-[#5DE4FF]/40 bg-[#5DE4FF]/10 px-5 py-4 transition-colors hover:border-[#5DE4FF]/70 sm:col-span-2"
-          >
-            <div>
-              <p className="font-display text-sm font-bold text-foreground">{tFinde("tarjeta")}</p>
-              <p className="text-xs text-texto-secundario">{sabadoDelFinde() ? tFinde("tarjetaActivo") : tFinde("tarjetaInactivo")}</p>
-            </div>
-            <span className="shrink-0 rounded-full bg-[#5DE4FF] px-4 py-2 text-sm font-display font-semibold text-[#06202A]">
-              {sabadoDelFinde() ? t("jugar") : t("ver")}
-            </span>
-          </Link>
+            acento="#5DE4FF"
+            fondo="linear-gradient(160deg, #5DE4FF2e, transparent 70%), #0B0A1A"
+            icono="cometa"
+            eyebrow={t("retoEyebrow.finde")}
+            titulo={tFinde("tarjeta")}
+            texto={sabadoDelFinde() ? tFinde("tarjetaActivo") : tFinde("tarjetaInactivo")}
+            boton={sabadoDelFinde() ? t("jugar") : t("ver")}
+          />
         </div>
 
         {!user.is_anonymous && <TareasInicio />}
@@ -319,5 +312,20 @@ function MetricaCard({ icono, label, valor }: { icono: ReactNode; label: string;
       </div>
       <span className="font-mono text-lg font-bold text-foreground">{valor}</span>
     </div>
+  );
+}
+
+function TarjetaReto({ href, acento, fondo, icono, eyebrow, titulo, texto, boton }: { href: string; acento: string; fondo: string; icono: NombreTrazo; eyebrow: string; titulo: string; texto: string; boton: string }) {
+  return (
+    <Link href={href} className={CLASE_FRANJA} style={estiloFranja(acento, fondo)}>
+      <ContenidoFranja
+        icono={<span style={{ color: acento, filter: `drop-shadow(0 0 4px ${acento})` }}><IconoTrazo nombre={icono} className="h-5 w-5" /></span>}
+        eyebrow={eyebrow}
+        titulo={titulo}
+        texto={texto}
+        acento={acento}
+        derecha={<BotonFranja acento={acento}>{boton}</BotonFranja>}
+      />
+    </Link>
   );
 }

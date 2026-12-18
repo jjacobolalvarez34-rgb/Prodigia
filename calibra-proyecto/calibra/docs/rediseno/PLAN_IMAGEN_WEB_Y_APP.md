@@ -18,8 +18,8 @@ Empezado el 2026-12-17. Parte de la revisión del usuario (`REVISION_PAGINA_POR_
 | 2 | Aviso «¡Ya hay app!» | Completo arriba de la página; al bajar queda solo el ícono (sin la ✕). | Aprobada (f5b8692b) |
 | 2b | La portada siempre en `/` | La portada se ve con o sin sesión (con sesión: «Ir a jugar»); el inicio de jugador pasa a su propia ruta y al iniciar sesión se llega ahí. | Aprobada (cdfa1431) |
 | 3 | Portada | Banner de «Gánale al modelo» menos fuerte o debajo del hero; texto cortado del ticket. | Cancelada: la portada no se toca (usuario, 2026-12-17) |
-| 4 | Inicio: avisos | Los avisos del día (Alineación, festividad, minievento, «Gánale al modelo», doble experiencia) van juntos en un bloque «Hoy en Prodigia», todos como franja oscura con borde de tubo neón de su color (`franjaAviso.tsx`). La portada conserva su cartel de «Gánale». | Hecha, por revisar |
-| 5 | Inicio: retos | Diario, semanal y del finde en una fila de tarjetas iguales. | Pendiente |
+| 4 | Inicio: avisos | Los avisos del día (Alineación, festividad, minievento, «Gánale al modelo», doble experiencia) son tarjetas casi cuadradas iguales en un bloque «Hoy en Prodigia», en cuadrícula de 3 columnas (dos filas), con borde de tubo neón de su color (`franjaAviso.tsx`). La portada conserva su cartel de «Gánale». | Aprobada (0eea27ca, a43ed31a, 079bc370) |
+| 5 | Inicio: retos | Diario, semanal y del finde en una fila de tarjetas iguales, con la misma forma neón de los avisos (ícono, cuándo, nombre, descripción desde tableta y botón). | Hecha, por revisar |
 | 6 | Inicio: tarjetas de mundo | Cada tarjeta con su ciudad de noche y, sobre todo, la vibra de la portada: luces de neón de tubo (letrero del mundo encendido, ventanas del color del mundo, estrellas). La pieza central. | Aprobada la idea |
 | 7 | Cabecera | Los 8 enlaces agrupados para que el perfil no caiga a otra fila. | Pendiente |
 | 8 | Perfil y Recompensas | Nombre con buen contraste usando el efecto neón de la portada; letra más grande en los días del calendario. | Aprobada |

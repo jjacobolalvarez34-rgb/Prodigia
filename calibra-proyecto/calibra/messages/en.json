@@ -1451,6 +1451,7 @@
     }
   },
   "Home": {
+    "retoEyebrow": { "diario": "Today", "semanal": "This week", "finde": "Sat & Sun" },
     "avisos": "Today in Prodigia",
     "metadata": {
       "title": "Home",

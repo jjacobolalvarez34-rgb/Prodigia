@@ -22,6 +22,7 @@ export function ContenidoFranja({
   acento,
   marca,
   esquina,
+  texto,
   derecha,
 }: {
   icono: ReactNode;
@@ -32,6 +33,8 @@ export function ContenidoFranja({
   marca?: boolean;
   // Arriba a la derecha (la flecha de los carteles que se abren).
   esquina?: ReactNode;
+  // Una línea corta bajo el título (solo desde tableta: en el celular no cabe).
+  texto?: string;
   // Abajo: el contador, el premio o el botón.
   derecha?: ReactNode;
 }) {
@@ -49,6 +52,7 @@ export function ContenidoFranja({
           {eyebrow}
         </span>
         <span className="line-clamp-2 font-display text-[13px] font-bold leading-tight sm:text-base">{titulo}</span>
+        {texto && <span className="mt-0.5 hidden text-xs leading-snug text-white/60 sm:line-clamp-2">{texto}</span>}
       </span>
       {derecha && <span className="flex flex-wrap items-center gap-1.5 empty:hidden">{derecha}</span>}
     </>
