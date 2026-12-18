@@ -1451,6 +1451,7 @@
     }
   },
   "Home": {
+    "avisos": "Today in Prodigia",
     "metadata": {
       "title": "Home",
       "description": "Your Prodigia account: Chispas, streak, and your practice worlds."
@@ -2343,7 +2344,9 @@
     "eventoDobleExperiencia": {
       "titulo": "Double XP in {mundo}!",
       "descripcion": "Today every correct answer in {mundo} is worth double XP. Ends at midnight (UTC).",
-      "ir": "Play"
+      "ir": "Play",
+      "eyebrow": "Double XP · today",
+      "x2": "x2 XP"
     }
   },
   "Decimales": {

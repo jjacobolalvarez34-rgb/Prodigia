@@ -3,6 +3,7 @@
 import { useSyncExternalStore, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { CLASE_FRANJA, ContenidoFranja, estiloFranja } from "./franjaAviso";
 
 // Carteles de evento del Inicio minimizados (pedido del 2026-10-28): por defecto se ven
 // como una franja compacta (dibujo, nombre y contador) para que «jugar» quede a un
@@ -64,7 +65,6 @@ export interface FranjaCartel {
   acento: string;
   fondo: string;
   borde?: string;
-  sombra?: string;
   // Algo por reclamar: un punto sobre el dibujo y una etiqueta discreta.
   pendiente?: string | null;
 }
@@ -112,26 +112,25 @@ function Cartel({ id, franja, children }: { id: string; franja: FranjaCartel; ch
             onClick={() => guardar(id, true)}
             aria-expanded={false}
             aria-label={`${franja.titulo}. ${t("abrir")}`}
-            className="group relative flex w-full items-center gap-3 rounded-2xl border-2 px-3 py-2.5 text-left text-white transition-transform hover:-translate-y-0.5"
-            style={{ background: franja.fondo, borderColor: franja.borde ?? "#05060F", boxShadow: franja.sombra ?? "4px 4px 0 0 #05060F" }}
+            className={CLASE_FRANJA}
+            style={estiloFranja(franja.acento, franja.fondo, franja.borde)}
           >
-            <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/15 bg-[#05060F]/45">
-              {franja.icono}
-              {franja.pendiente && <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-[#05060F]" style={{ background: franja.acento }} />}
-            </span>
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate font-mono text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: franja.acento }}>
-                {franja.eyebrow}
-              </span>
-              <span className="truncate font-display text-base font-bold leading-tight">{franja.titulo}</span>
-            </span>
-            {franja.pendiente ? (
-              <span className="shrink-0 rounded-full border px-2.5 py-1 font-mono text-[11px] font-bold" style={{ borderColor: `${franja.acento}99`, color: franja.acento, background: `${franja.acento}1a` }}>
-                {franja.pendiente}
-              </span>
-            ) : (
-              franja.detalle && <span className="hidden shrink-0 rounded-full bg-white/10 px-2.5 py-1 font-mono text-[11px] font-bold tabular-nums empty:hidden min-[380px]:inline">{franja.detalle}</span>
-            )}
+            <ContenidoFranja
+              icono={franja.icono}
+              eyebrow={franja.eyebrow}
+              titulo={franja.titulo}
+              acento={franja.acento}
+              marca={!!franja.pendiente}
+              derecha={
+                franja.pendiente ? (
+                  <span className="shrink-0 rounded-full border px-2.5 py-1 font-mono text-[11px] font-bold" style={{ borderColor: `${franja.acento}99`, color: franja.acento, background: `${franja.acento}1a` }}>
+                    {franja.pendiente}
+                  </span>
+                ) : (
+                  franja.detalle && <span className="hidden shrink-0 rounded-full bg-white/10 px-2.5 py-1 font-mono text-[11px] font-bold tabular-nums empty:hidden min-[380px]:inline">{franja.detalle}</span>
+                )
+              }
+            />
             <Chevron className="h-4 w-4 shrink-0 text-white/70 transition-transform group-hover:translate-y-0.5" />
           </button>
         </motion.div>

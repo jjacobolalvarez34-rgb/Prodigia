@@ -130,8 +130,7 @@ export default function CartelAlineacion({ invitado = false }: { invitado?: bool
         detalle: durante ? tc("quedan", { tiempo: faltaCorto(faltaPara(m.fin, ahora)) }) : despues ? tc("terminada") : tc("empiezaEn", { tiempo: faltaCorto(faltaPara(m.inicio, ahora)) }),
         acento: ORO,
         fondo: durante ? "radial-gradient(120% 220% at 50% 130%, #6b3c0e 0%, #2a1631 45%, #0a0b16 80%)" : "linear-gradient(100deg, #12122a 0%, #07080d 80%)",
-        borde: durante ? `${ORO}aa` : "#05060F",
-        sombra: durante ? "0 0 26px -6px rgba(242,193,78,0.5), 4px 4px 0 0 #05060F" : undefined,
+        borde: durante ? `${ORO}cc` : undefined,
         pendiente: pendiente ? tc("premio") : null,
       }}
     >

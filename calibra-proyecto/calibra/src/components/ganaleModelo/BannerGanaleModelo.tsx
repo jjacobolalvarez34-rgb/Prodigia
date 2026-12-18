@@ -4,11 +4,36 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import CartaSVG from "@/components/naipia/CartaSVG";
 import { Ficha } from "./mesa";
+import { BotonFranja, CLASE_FRANJA, ContenidoFranja, estiloFranja } from "@/components/temas/franjaAviso";
+
+const VERDE = "#3DDC97";
 
 // Banner del minievento «Gánale al modelo» (2026-11-24) en la página principal, la
-// pública y la del jugador con sesión. Lleva a /ganale-al-modelo.
-export default function BannerGanaleModelo({ className = "" }: { className?: string }) {
+// pública y la del jugador con sesión. Lleva a /ganale-al-modelo. En el Inicio va como
+// franja, igual que los demás avisos (franjaAviso.tsx); la portada conserva el paño verde.
+export default function BannerGanaleModelo({ className = "", franja = false }: { className?: string; franja?: boolean }) {
   const t = useTranslations("GanaleModelo");
+  if (franja)
+    return (
+      <Link href="/ganale-al-modelo" className={CLASE_FRANJA} style={estiloFranja(VERDE, `linear-gradient(100deg, #0B5A3866, transparent 75%), #0B0A1A`)}>
+        <ContenidoFranja
+          icono={
+            <span aria-hidden="true" className="relative flex">
+              <span className="-rotate-6">
+                <CartaSVG carta={{ valor: "A", palo: "picas" }} ancho={17} />
+              </span>
+              <span className="-ml-2 rotate-6">
+                <CartaSVG carta={{ valor: "K", palo: "corazones" }} ancho={17} />
+              </span>
+            </span>
+          }
+          eyebrow={t("banner.etiqueta")}
+          titulo={t("titulo")}
+          acento={VERDE}
+          derecha={<BotonFranja acento={VERDE}>{t("banner.cta")}</BotonFranja>}
+        />
+      </Link>
+    );
   return (
     <Link
       href="/ganale-al-modelo"
