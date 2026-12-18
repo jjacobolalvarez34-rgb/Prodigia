@@ -260,6 +260,14 @@ export default function NombreEstilizado({ texto, fuente = "default", animacion 
         </Text>
       );
     default:
+      // En la placa del perfil, sobre la noche, el nombre va como tubo de neón: centro
+      // claro y halo del color elegido (imagen parte 8, igual que la web, lib/nombreNeon.ts).
+      if (animar && sobreOscuro)
+        return (
+          <Text style={[estiloTexto, { color: "#F6F3FF", textShadowColor: color ?? "#9B85FF", textShadowRadius: 10, textShadowOffset: { width: 0, height: 0 } }]} numberOfLines={lineas}>
+            {texto}
+          </Text>
+        );
       return (
         <Text style={estiloTexto} numberOfLines={lineas}>
           {texto}

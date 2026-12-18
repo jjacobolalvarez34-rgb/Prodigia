@@ -251,8 +251,9 @@ export default function Recompensas() {
               const hecho = !!calendario && (calendario.reclamado_hoy ? p.dia <= calendario.dia : p.dia < calendario.dia);
               const hoy = !!calendario && p.dia === calendario.dia;
               return (
-                <View key={p.dia} style={[styles.dia, hoy && { borderColor: color.logro, backgroundColor: conAlfa(color.logro, 0.12) }, hecho && { opacity: 0.55 }]}>
-                  <Texto v="micro" tam={10}>
+                <View key={p.dia} style={[styles.dia, hoy && { borderColor: color.logro, backgroundColor: conAlfa(color.logro, 0.12), boxShadow: `0px 0px 14px ${conAlfa(color.logro, 0.5)}` }, hecho && { opacity: 0.55 }]}>
+                  {/* Letra más grande y el día de hoy encendido (imagen parte 8, igual que la web). */}
+                  <Texto v="micro" tam={12} c={hoy ? color.logro : undefined}>
                     Día {p.dia}
                   </Texto>
                   <View style={{ height: 26, alignItems: "center", justifyContent: "center" }}>
@@ -265,10 +266,10 @@ export default function Recompensas() {
                     ) : p.premio === "tiempo_extra" ? (
                       <IconoReloj tam={18} c={color.logro} />
                     ) : (
-                      <Texto style={{ fontSize: 18 }}>✦</Texto>
+                      <Texto style={{ fontSize: 20, color: color.logro }}>★</Texto>
                     )}
                   </View>
-                  <Texto v="nota" tam={9.5} centro numberOfLines={2}>
+                  <Texto v="nota" tam={11} centro numberOfLines={2}>
                     {textoPremioCalendario(p)}
                   </Texto>
                 </View>
