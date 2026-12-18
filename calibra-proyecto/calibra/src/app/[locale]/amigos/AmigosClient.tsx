@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -71,17 +71,17 @@ export default function AmigosClient({ amigosState }: Props) {
           duelo puntual). Ahora son 2 tarjetas con borde/color/ícono
           bien diferenciados — sin tocar la lógica de ninguna de las
           dos, solo jerarquía visual y copy. */}
-      <section className="flex flex-col gap-2 rounded-2xl border-2 border-logro/30 bg-logro/5 p-4">
+      <section className="flex flex-col gap-2 rounded-2xl border border-logro/50 bg-[#0D1122] p-4 shadow-[0_0_22px_-12px_var(--logro)]">
         <div>
-          <h2 className="font-display text-sm font-bold text-foreground">{t("invitarPorLink")}</h2>
+          <h2 className="neon font-display text-sm font-bold" style={{ ["--n" as string]: "#FFB627" } as CSSProperties}>{t("invitarPorLink")}</h2>
           <p className="mt-0.5 text-xs text-texto-secundario">{t("invitarPorLinkDescripcion")}</p>
         </div>
         <InvitarPorLink />
       </section>
 
-      <section className="flex flex-col gap-2 rounded-2xl border-2 border-primario/30 bg-primario/5 p-4">
+      <section className="flex flex-col gap-2 rounded-2xl border border-[#9B85FF]/50 bg-[#0D1122] p-4 shadow-[0_0_22px_-12px_#9B85FF]">
         <div>
-          <h2 className="font-display text-sm font-bold text-foreground">{t("invitarSinCuenta")}</h2>
+          <h2 className="neon font-display text-sm font-bold" style={{ ["--n" as string]: "#9B85FF" } as CSSProperties}>{t("invitarSinCuenta")}</h2>
           <p className="mt-0.5 text-xs text-texto-secundario">{t("invitarSinCuentaDescripcion")}</p>
         </div>
         <InvitarAmigoSinCuenta />
@@ -105,7 +105,7 @@ export default function AmigosClient({ amigosState }: Props) {
 
       {resultados.length > 0 && (
         <section className="flex flex-col gap-2">
-          <h2 className="text-xs font-medium uppercase tracking-wide text-texto-secundario">{t("resultados")}</h2>
+          <h2 className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-texto-secundario"><span className="h-1.5 w-1.5 rounded-full bg-[#5DE4FF] shadow-[0_0_6px_#5DE4FF]" />{t("resultados")}</h2>
           {resultados.map((r) => (
             <div key={r.id} className="flex items-center justify-between rounded-xl border border-border bg-surface px-4 py-3">
               <span className="font-medium text-foreground">{r.display_name ?? t("jugador")}</span>
@@ -119,7 +119,7 @@ export default function AmigosClient({ amigosState }: Props) {
 
       {solicitudes.length > 0 && (
         <section className="flex flex-col gap-2">
-          <h2 className="text-xs font-medium uppercase tracking-wide text-texto-secundario">{t("solicitudesPendientes")}</h2>
+          <h2 className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-texto-secundario"><span className="h-1.5 w-1.5 rounded-full bg-[#5DE4FF] shadow-[0_0_6px_#5DE4FF]" />{t("solicitudesPendientes")}</h2>
           {solicitudes.map((s) => (
             <div key={s.user_id} className="flex items-center justify-between rounded-xl border border-border bg-surface px-4 py-3">
               <span className="font-medium text-foreground">{s.display_name ?? t("jugador")}</span>
@@ -137,7 +137,7 @@ export default function AmigosClient({ amigosState }: Props) {
       )}
 
       <section className="flex flex-col gap-2">
-        <h2 className="text-xs font-medium uppercase tracking-wide text-texto-secundario">{t("tusAmigos")}</h2>
+        <h2 className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-texto-secundario"><span className="h-1.5 w-1.5 rounded-full bg-[#5DE4FF] shadow-[0_0_6px_#5DE4FF]" />{t("tusAmigos")}</h2>
         {amigos.length === 0 ? (
           <p className="rounded-xl border border-border bg-surface px-4 py-6 text-center text-sm text-texto-secundario">
             {t("todaviaNoTenesAmigos")}

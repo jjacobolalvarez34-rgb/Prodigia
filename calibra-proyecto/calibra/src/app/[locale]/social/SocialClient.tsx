@@ -1,6 +1,8 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { useTranslations } from "next-intl";
+import CiudadMundo, { EstrellasMundo } from "@/components/CiudadMundo";
 import AmigosClient from "@/app/[locale]/amigos/AmigosClient";
 import CampanaNotificaciones from "@/components/CampanaNotificaciones";
 import type { PostFeed } from "./Feed";
@@ -34,13 +36,26 @@ export default function SocialClient({
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 pt-10 sm:px-6">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">{t("tituloPagina")}</h1>
-        <CampanaNotificaciones
-          amigosState={amigosState}
-          retosIniciales={retosIniciales}
-          invitacionesClanIniciales={invitacionesClanIniciales}
-        />
+      {/* Carácter de la marca (imagen parte 10): el título en letrero de neón sobre una
+          franja de ciudad de noche, la misma liviana de las tarjetas de mundo. */}
+      {/* El recorte va en la capa de fondo: el desplegable de la campana no se corta. */}
+      <div className="relative z-10 h-28 rounded-3xl border border-[#5DE4FF]/40 bg-[#090C18] shadow-[0_0_26px_-12px_#5DE4FF] sm:h-32">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
+          <EstrellasMundo slug="social" />
+          <div className="absolute inset-x-0 bottom-0 h-14 opacity-90">
+            <CiudadMundo slug="social" neon="#5DE4FF" glifo="♥" />
+          </div>
+        </div>
+        <div className="relative flex items-start justify-between gap-3 px-5 pt-4">
+          <h1 className="neon font-display text-3xl font-bold tracking-tight" style={{ ["--n" as string]: "#5DE4FF" } as CSSProperties}>
+            {t("tituloPagina")}
+          </h1>
+          <CampanaNotificaciones
+            amigosState={amigosState}
+            retosIniciales={retosIniciales}
+            invitacionesClanIniciales={invitacionesClanIniciales}
+          />
+        </div>
       </div>
       <AmigosClient amigosState={amigosState} />
     </div>
