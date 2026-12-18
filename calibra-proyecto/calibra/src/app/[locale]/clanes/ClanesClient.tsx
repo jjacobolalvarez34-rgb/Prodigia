@@ -1,5 +1,6 @@
 "use client";
 
+import IconoTrazo from "@/components/IconoTrazo";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -334,7 +335,7 @@ function MiClanView({
           <p className="mt-1 text-xs text-texto-secundario">
             {t("nivelLabel", { nivel: clan.nivel_clan })} · {t("miembrosCantidad", { n: clan.cantidad_miembros })} ·{" "}
             {t("esRol", { rol: t(`roles.${clan.rol}`) })}
-            {clan.guerras_ganadas > 0 && <> · 🏆 {t("guerraGanada", { n: clan.guerras_ganadas })}</>}
+            {clan.guerras_ganadas > 0 && <> · <IconoTrazo nombre="corona" className="h-3.5 w-3.5 text-logro" /> {t("guerraGanada", { n: clan.guerras_ganadas })}</>}
           </p>
           {umbralesNivelClan && (
             <div className="mt-2.5 flex flex-col gap-1">

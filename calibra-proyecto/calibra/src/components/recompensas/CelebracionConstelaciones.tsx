@@ -1,5 +1,6 @@
 "use client";
 
+import IconoTrazo from "@/components/IconoTrazo";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
@@ -34,7 +35,7 @@ interface PremioVista {
   grande: boolean;
 }
 
-const ICONO_FUGAZ: Record<string, string> = { hielo: "❄️", tiempo_extra: "⏱️", pista: "💡", chispas: "⚡" };
+const ICONO_FUGAZ: Record<string, "copo" | "reloj" | "bombilla" | "rayo"> = { hielo: "copo", tiempo_extra: "reloj", pista: "bombilla", chispas: "rayo" };
 
 export default function CelebracionConstelaciones() {
   const t = useTranslations("Recompensas.constelaciones.celebracion");
@@ -90,10 +91,10 @@ export default function CelebracionConstelaciones() {
       color: "#FFB627",
       etiqueta: t("etiquetaChispas"),
       grande: p.chispas >= 600,
-      mini: "⚡",
+      mini: <IconoTrazo nombre="rayo" className="h-4 w-4" />,
       contenido: (
         <div className="flex flex-col items-center gap-2">
-          <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-logro bg-[#0A0C18]/90 text-6xl shadow-[0_0_34px_#FFB627]">⚡</div>
+          <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-logro bg-[#0A0C18]/90 text-6xl text-logro shadow-[0_0_34px_#FFB627]"><IconoTrazo nombre="rayo" className="h-14 w-14" /></div>
           <p className="font-display text-6xl font-black tabular-nums text-logro">
             +<CountUp value={p.chispas} />
           </p>
@@ -121,7 +122,7 @@ export default function CelebracionConstelaciones() {
         color: colorRareza,
         etiqueta: t("etiquetaPieza"),
         grande: rareza === "epico" || rareza === "legendario",
-        mini: "🧩",
+        mini: <IconoTrazo nombre="corona" className="h-4 w-4" />,
         contenido: (
           <div className="flex flex-col items-center gap-2">
             <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 bg-[#0A0C18]/90" style={{ borderColor: colorRareza, boxShadow: `0 0 34px ${colorRareza}` }}>
@@ -143,10 +144,10 @@ export default function CelebracionConstelaciones() {
         color: "#9FE6FF",
         etiqueta: t("etiquetaFugaz"),
         grande: true,
-        mini: "🌠",
+        mini: <IconoTrazo nombre="cometa" className="h-4 w-4" />,
         contenido: (
           <div className="flex flex-col items-center gap-2">
-            <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#9FE6FF] bg-[#0A0C18]/90 text-5xl shadow-[0_0_34px_#9FE6FF]">{ICONO_FUGAZ[fugaz.premio] ?? "🌠"}</div>
+            <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#9FE6FF] bg-[#0A0C18]/90 text-5xl shadow-[0_0_34px_#9FE6FF]"><IconoTrazo nombre={ICONO_FUGAZ[fugaz.premio] ?? "cometa"} className="h-12 w-12 text-[#9FE6FF]" /></div>
             <p className="font-display text-2xl font-bold text-foreground">{t(`fugaces.${fugaz.premio}`)}</p>
             <p className="text-sm text-texto-secundario">{t("fugazNota")}</p>
           </div>

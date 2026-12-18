@@ -100,7 +100,7 @@ export default function NotificacionesDuelo() {
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-primario/30 bg-surface px-4 py-3 shadow-lg"
           >
-            <span className="text-xl">⚔️</span>
+            <svg viewBox="0 0 24 24" className="h-6 w-6 text-primario" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 4l10 10M14 14l-2 3M14 14l3-2M20 4L10 14M10 14l2 3M10 14l-3-2M5 19l3-3M19 19l-3-3" /></svg>
             <div className="flex flex-col">
               <span className="font-display text-sm font-bold text-foreground">
                 {t("teRetaronADueloDe", {

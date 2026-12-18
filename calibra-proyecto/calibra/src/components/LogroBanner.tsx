@@ -1,5 +1,6 @@
 "use client";
 
+import IconoTrazo from "@/components/IconoTrazo";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
@@ -58,7 +59,7 @@ export default function LogroBanner({ logros }: Props) {
         transitionDuration={900}
         className="flex flex-col items-center gap-1"
       >
-        <span className="text-2xl">🏅</span>
+        <IconoTrazo nombre="corona" className="h-7 w-7 text-logro drop-shadow-[0_0_6px_var(--logro)]" />
         {logros.map((l) => (
           <p key={l.slug} className="font-display text-lg font-black tracking-tight text-foreground">
             {t("nuevoLogro", { nombre: l.nombre })}

@@ -200,7 +200,7 @@ export default async function PerfilPublicoPage({ params }: Props) {
                 <div key={mundo} className="rounded-xl border border-border bg-surface px-4 py-3">
                   <p className="text-xs font-medium uppercase tracking-wide text-texto-secundario">
                     {t(`publico.nombreMundo.${mundo}`)}
-                    {tieneMarco && " · 🖼️"}
+                    {tieneMarco && " · ▣"}
                   </p>
                   <p className="mt-1 font-mono text-xl font-bold text-foreground">{fila?.nivel_mundo ?? 1}</p>
                   <p className="text-xs text-texto-secundario">{t("publico.de100")}</p>

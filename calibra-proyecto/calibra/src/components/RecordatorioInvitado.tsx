@@ -1,5 +1,6 @@
 "use client";
 
+import IconoTrazo from "@/components/IconoTrazo";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
@@ -41,7 +42,7 @@ export default function RecordatorioInvitado() {
   return (
     <>
       <div className="flex items-center justify-center gap-2 bg-logro/15 px-4 py-1.5 text-center text-xs font-medium text-foreground sm:text-sm">
-        <span>⚠️ {t("banner")}</span>
+        <span>{t("banner")}</span>
         <button onClick={() => setModalAbierto(true)} className="font-bold text-primario underline underline-offset-2 hover:no-underline">
           {t("bannerBoton")}
         </button>
@@ -74,7 +75,7 @@ export default function RecordatorioInvitado() {
                 ✕
               </button>
               <div className="text-center">
-                <span className="text-3xl">⏳</span>
+                <IconoTrazo nombre="reloj" className="h-8 w-8 text-logro" />
                 <h2 className="mt-2 font-display text-xl font-bold text-foreground">{t("modalTitulo")}</h2>
                 <p className="mt-1 mb-4 text-sm text-texto-secundario">{t("modalSubtitulo")}</p>
               </div>

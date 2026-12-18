@@ -32,7 +32,7 @@ export default async function EstadisticaElegirPage() {
     { nombre: t("modos.dispersion"), desc: t("elegir.descripciones.dispersion"), href: "/estadistica/practica/dispersion", nivel: nivelDe("estadistica_dispersion") },
     { nombre: t("modos.probabilidad"), desc: t("elegir.descripciones.probabilidad"), href: "/estadistica/practica/probabilidad", nivel: nivelDe("estadistica_probabilidad") },
     { nombre: t("modos.datos"), desc: t("elegir.descripciones.datos"), href: "/estadistica/practica/datos", nivel: nivelDe("estadistica_datos") },
-    { nombre: `${t("modos.graficos")} 📊`, desc: t("elegir.descripciones.graficos"), href: "/estadistica/practica/graficos", nivel: nivelDe("estadistica_graficos") },
+    { nombre: t("modos.graficos"), desc: t("elegir.descripciones.graficos"), href: "/estadistica/practica/graficos", nivel: nivelDe("estadistica_graficos") },
   ];
 
   return (

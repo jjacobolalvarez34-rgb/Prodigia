@@ -45,9 +45,9 @@ interface Props {
 // es siempre el de la superficie del tema activo, se vea como se vea
 // el fondo de la página.
 const ESTILO: Record<number, { alto: string; color: string; medalla: string; texto: string }> = {
-  0: { alto: "h-40", color: "#FFC53D", medalla: "🥇", texto: "text-[#B8860B]" },
-  1: { alto: "h-28", color: "#C0C5CE", medalla: "🥈", texto: "text-[#6B7280]" },
-  2: { alto: "h-20", color: "#CD7F32", medalla: "🥉", texto: "text-[#8B5A2B]" },
+  0: { alto: "h-40", color: "#FFC53D", medalla: "1", texto: "text-[#B8860B]" },
+  1: { alto: "h-28", color: "#C0C5CE", medalla: "2", texto: "text-[#6B7280]" },
+  2: { alto: "h-20", color: "#CD7F32", medalla: "3", texto: "text-[#8B5A2B]" },
 };
 
 function fondoPodio(color: string): string {
@@ -72,7 +72,7 @@ function TarjetaPodio({ fila, indice, esUsuarioActual }: { fila: FilaRanking; in
       }`}
       style={{ borderColor: estilo.color, background: fondoPodio(estilo.color) }}
     >
-      <span className="text-2xl">{estilo.medalla}</span>
+      <span className="grid h-8 w-8 place-items-center rounded-full border-2 font-display text-sm font-black" style={{ borderColor: estilo.color, color: estilo.color, boxShadow: `0 0 12px -2px ${estilo.color}`, textShadow: `0 0 6px ${estilo.color}` }}>{estilo.medalla}</span>
       <Avatar url={fila.avatar_url} nombre={fila.display_name} size={indice === 0 ? 64 : 48} />
       <span className="max-w-full truncate text-center text-sm font-semibold text-foreground">
         <NombreConFuente nombre={fila.display_name} fuente={fila.fuente_nombre} animacion={fila.animacion_nombre} />

@@ -1,5 +1,6 @@
 "use client";
 
+import IconoTrazo from "@/components/IconoTrazo";
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
 import { CATALOGO_NUEVO, ciudadDe, COLOR_RAREZA, coloresCapsula, type Rareza } from "@/lib/recompensas/catalogo";
@@ -33,8 +34,8 @@ function Premio({ p }: { p: PremioGuardado }) {
     );
   }
   if (p.premio === "hielo" || p.premio === "tiempo_extra" || p.premio === "escudo") {
-    const icono = p.premio === "hielo" ? "🧊" : p.premio === "escudo" ? "🛡️" : "⏱️";
-    return <p className="text-5xl">{icono}</p>;
+    const icono = p.premio === "hielo" ? "copo" : p.premio === "escudo" ? "escudo" : "reloj";
+    return <IconoTrazo nombre={icono} className="h-14 w-14 text-[#7FD8FF] drop-shadow-[0_0_10px_#7FD8FF]" />;
   }
   const it = CATALOGO_NUEVO.find((x) => x.item === p.slug);
   const rareza = (p.rareza ?? "raro") as Rareza;

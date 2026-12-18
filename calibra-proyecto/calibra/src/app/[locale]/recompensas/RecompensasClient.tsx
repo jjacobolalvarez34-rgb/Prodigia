@@ -355,7 +355,7 @@ export default function RecompensasClient({ invitado, plan }: { invitado: boolea
           <h2 className="font-display text-lg font-bold text-foreground">{t("regalos.titulo")}</h2>
           {regalos.map((r) => (
             <div key={r.id} className="flex items-center gap-3 rounded-2xl border border-logro/50 bg-surface px-4 py-3">
-              <span className="text-2xl">{r.tipo === "hielo" ? "🧊" : "🛡️"}</span>
+              {r.tipo === "hielo" ? <IconoTrazo nombre="copo" className="h-7 w-7 text-[#7FD8FF]" /> : <IconoTrazo nombre="escudo" className="h-7 w-7 text-[#9B85FF]" />}
               <p className="flex-1 text-sm font-semibold text-foreground">{t("regalos.recibio", { nombre: r.nombre ?? "?", regalo: r.tipo === "hielo" ? t("regalos.unHielo") : t("regalos.unEscudo") })}</p>
               <button
                 type="button"

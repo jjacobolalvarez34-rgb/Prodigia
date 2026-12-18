@@ -1,5 +1,6 @@
 "use client";
 
+import IconoTrazo from "@/components/IconoTrazo";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
@@ -38,15 +39,15 @@ export default function RegalarAmigo({ amigoId, nombre }: { amigoId: string; nom
 
   return (
     <div className="flex w-full flex-col gap-2 rounded-2xl border border-logro/50 bg-logro/5 px-4 py-3 text-left">
-      <p className="font-display font-bold text-foreground">🎁 {t("delDia")}</p>
+      <p className="font-display font-bold text-foreground"><IconoTrazo nombre="regalo" className="mr-1 h-4 w-4 text-logro" /> {t("delDia")}</p>
       <p className="text-xs text-texto-secundario">{regaleA === amigoId ? t("yaAEste") : regaleA ? t("yaAOtro") : t("puedes")}</p>
       {!regaleA && (
         <div className="flex gap-2">
           <button type="button" disabled={ocupado} onClick={() => regalar("hielo")} className="flex-1 rounded-full border border-border bg-surface px-3 py-2 text-sm font-semibold text-foreground disabled:opacity-50">
-            🧊 {t("hielo")}
+            <IconoTrazo nombre="copo" className="mr-1 h-4 w-4" /> {t("hielo")}
           </button>
           <button type="button" disabled={ocupado} onClick={() => regalar("escudo")} className="flex-1 rounded-full border border-border bg-surface px-3 py-2 text-sm font-semibold text-foreground disabled:opacity-50">
-            🛡️ {t("escudo")}
+            <IconoTrazo nombre="escudo" className="mr-1 h-4 w-4" /> {t("escudo")}
           </button>
         </div>
       )}

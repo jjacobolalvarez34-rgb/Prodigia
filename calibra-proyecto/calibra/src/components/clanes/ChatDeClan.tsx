@@ -221,7 +221,7 @@ export default function ChatDeClan({ clanId, miUserId }: Props) {
                   </button>
                 )}
                 {m.borrado ? (
-                  <p className="text-sm italic text-texto-secundario">🚫 {t("eliminado")}</p>
+                  <p className="text-sm italic text-texto-secundario">{t("eliminado")}</p>
                 ) : (
                   <p className="break-words text-sm text-foreground">{m.texto}</p>
                 )}
@@ -247,7 +247,7 @@ export default function ChatDeClan({ clanId, miUserId }: Props) {
                     title={t("borrar")}
                     className="flex h-6 w-6 items-center justify-center rounded-full text-xs text-texto-secundario hover:bg-error/10 hover:text-error"
                   >
-                    🗑
+                    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" /></svg>
                   </button>
                 )}
                 {m.autor_id !== miUserId && <ReportarBoton mensajeId={m.id} />}

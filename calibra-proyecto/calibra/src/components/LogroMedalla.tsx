@@ -1,3 +1,4 @@
+import IconoTrazo from "@/components/IconoTrazo";
 import CompartirLogroBoton from "./CompartirLogroBoton";
 
 interface Props {
@@ -25,7 +26,7 @@ export default function LogroMedalla({ nombre, descripcion, desbloqueado, displa
           border: desbloqueado ? "none" : "2px dashed var(--border)",
         }}
       >
-        {desbloqueado ? "🏅" : "🔒"}
+        {desbloqueado ? <IconoTrazo nombre="corona" className="h-5 w-5" /> : <IconoTrazo nombre="candado" className="h-5 w-5" />}
       </div>
       <p className={`text-xs font-semibold ${desbloqueado ? "text-foreground" : "text-texto-secundario"}`}>{nombre}</p>
       <p className="text-[10px] leading-snug text-texto-secundario">{descripcion}</p>

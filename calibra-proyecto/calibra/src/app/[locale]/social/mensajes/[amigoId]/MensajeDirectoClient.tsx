@@ -380,7 +380,7 @@ export default function MensajeDirectoClient({ amigoId, miUserId, amigoNombre, a
                     title={t("borrar")}
                     className="flex h-6 w-6 items-center justify-center rounded-full text-xs text-texto-secundario hover:bg-error/10 hover:text-error"
                   >
-                    🗑
+                    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" /></svg>
                   </button>
                 )}
                 {!esMio && <ReportarBoton mensajeDirectoId={m.id} />}
@@ -410,7 +410,7 @@ export default function MensajeDirectoClient({ amigoId, miUserId, amigoNombre, a
                     </button>
                   )}
                   {m.borrado ? (
-                    <p className={`text-sm italic ${esMio ? "text-white/75" : "text-texto-secundario"}`}>🚫 {t("eliminado")}</p>
+                    <p className={`text-sm italic ${esMio ? "text-white/75" : "text-texto-secundario"}`}>{t("eliminado")}</p>
                   ) : (
                     <p className="break-words text-sm">{m.texto}</p>
                   )}

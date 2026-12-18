@@ -25,9 +25,9 @@ export interface FilaRankingElo {
 type Alcance = "global" | "amigos";
 
 const ESTILO: Record<number, { alto: string; color: string; medalla: string; texto: string }> = {
-  0: { alto: "h-40", color: "#FFC53D", medalla: "🥇", texto: "text-[#B8860B]" },
-  1: { alto: "h-28", color: "#C0C5CE", medalla: "🥈", texto: "text-[#6B7280]" },
-  2: { alto: "h-20", color: "#CD7F32", medalla: "🥉", texto: "text-[#8B5A2B]" },
+  0: { alto: "h-40", color: "#FFC53D", medalla: "1", texto: "text-[#B8860B]" },
+  1: { alto: "h-28", color: "#C0C5CE", medalla: "2", texto: "text-[#6B7280]" },
+  2: { alto: "h-20", color: "#CD7F32", medalla: "3", texto: "text-[#8B5A2B]" },
 };
 
 function fondoPodio(color: string): string {
@@ -135,7 +135,7 @@ export default function RankingElo({ miUserId }: { miUserId: string }) {
                       }`}
                       style={{ borderColor: ESTILO[indice].color, background: fondoPodio(ESTILO[indice].color) }}
                     >
-                      <span className="text-2xl">{ESTILO[indice].medalla}</span>
+                      <span className="grid h-8 w-8 place-items-center rounded-full border-2 font-display text-sm font-black" style={{ borderColor: ESTILO[indice].color, color: ESTILO[indice].color, boxShadow: `0 0 12px -2px ${ESTILO[indice].color}`, textShadow: `0 0 6px ${ESTILO[indice].color}` }}>{ESTILO[indice].medalla}</span>
                       <Avatar url={fila.avatar_url} nombre={fila.display_name} size={indice === 0 ? 64 : 48} />
                       <span className="max-w-full truncate text-center text-sm font-semibold text-foreground">
                         <NombreConFuente nombre={fila.display_name} fuente={fila.fuente_nombre} animacion={fila.animacion_nombre} />

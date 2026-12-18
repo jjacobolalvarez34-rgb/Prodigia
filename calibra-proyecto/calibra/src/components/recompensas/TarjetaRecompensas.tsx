@@ -1,5 +1,6 @@
 "use client";
 
+import IconoTrazo from "@/components/IconoTrazo";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { totalPendientes } from "@/lib/recompensas/api";
@@ -15,8 +16,8 @@ export default function TarjetaRecompensas() {
       href="/recompensas"
       className={`group flex items-center gap-4 rounded-2xl border px-5 py-4 transition-colors ${n > 0 ? "border-logro/60 bg-logro/10 hover:bg-logro/15" : "border-border bg-surface hover:bg-surface-2"}`}
     >
-      <span className="text-3xl transition-transform group-hover:-translate-y-1" aria-hidden="true">
-        🎁
+      <span className="text-logro transition-transform group-hover:-translate-y-1" aria-hidden="true" style={{ filter: "drop-shadow(0 0 6px var(--logro))" }}>
+        <IconoTrazo nombre="regalo" className="h-8 w-8" />
       </span>
       <div className="min-w-0 flex-1">
         <p className="font-display font-bold text-foreground">{n > 0 ? t("pendientes", { n }) : t("titulo")}</p>
