@@ -82,7 +82,8 @@ function TarjetaMundo({ mundo, tuyo, nivel, indice, recien, onPress }: { mundo: 
       </Animated.View>
       <View style={[styles.entre, { marginTop: 10 }]}>
         <View style={{ flex: 1 }}>
-          <Texto v="h3" tam={18} style={{ letterSpacing: 1 }}>
+          {/* El nombre como letrero de neón del color de su ciudad (imagen parte 6, igual que la web). */}
+          <Texto v="h3" tam={18} style={{ letterSpacing: 1, color: "#F4F6FB", textShadowColor: mundo.neon, textShadowRadius: 10, textShadowOffset: { width: 0, height: 0 } }}>
             {mundo.nombre.toUpperCase()}
           </Texto>
           <Texto v="nota">{mundo.tema}</Texto>

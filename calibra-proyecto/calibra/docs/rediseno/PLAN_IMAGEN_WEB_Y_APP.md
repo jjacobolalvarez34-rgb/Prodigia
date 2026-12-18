@@ -35,6 +35,7 @@ Las mismas partes aprobadas en la web, llevadas a `mobile/` (paridad, `docs/PARI
 | # | Parte en la app | Qué cambia | Estado |
 |---|---|---|---|
 | 4–5 | Inicio: avisos y retos | Avisos (Alineación, festividad, minievento, doble Exp) como tarjetas de neón en cuadrícula de tres «Hoy en Prodigia» (`ui/temas/tarjetaAviso.tsx`; CartelPlegable cerrado es tarjeta y abierto ocupa todo el ancho); retos diario y semanal con la misma tarjeta. Se ve en el próximo APK. | Hecha, por revisar |
+| 6 | Mundos | La app ya tenía la ciudad de neón en cada tarjeta; se agrega el nombre como letrero (halo del color de su ciudad). Emojis: la app ya no tiene decorativos (quedan ☆ y los emotes, cosmético). | Hecha, por revisar |
 
 ## Fuera de las partes
 - Efectos de Navidad visibles aunque el navegador pida menos movimiento: aprobado (22c3fedf).
