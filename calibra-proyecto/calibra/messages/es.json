@@ -1376,6 +1376,7 @@
     "mensajesSinLeer": "{n} {n, plural, one {mensaje sin leer} other {mensajes sin leer}}",
     "tienda": "Tienda",
     "pro": "Pro",
+    "menu": "Menú",
     "mundoSelector": {
       "mundos": "Mundos",
       "inicioDeProdigia": "Inicio de Prodigia"
