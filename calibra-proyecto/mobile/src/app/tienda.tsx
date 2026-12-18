@@ -545,7 +545,9 @@ export default function Tienda() {
         <View style={styles.barra}>
           <BotonAtras />
           <View style={{ flex: 1 }}>
-            <Texto v="h2">{modo === "inventario" ? "Inventario" : "Bazar"}</Texto>
+            <Texto v="h2" style={temaClaro ? undefined : { color: "#FFE3F0", textShadowColor: "#FF5DA2", textShadowRadius: 12, textShadowOffset: { width: 0, height: 0 } }}>
+              {modo === "inventario" ? "Inventario" : "Bazar"}
+            </Texto>
             <Texto v="nota" tam={12}>
               {modo === "inventario" ? "Todo lo tuyo: toca algo para usarlo" : "Cosméticos y ayudas para tus partidas"}
             </Texto>

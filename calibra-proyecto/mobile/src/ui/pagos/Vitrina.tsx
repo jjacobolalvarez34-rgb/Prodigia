@@ -19,6 +19,7 @@ import { color, fuente, conAlfa, temaClaro } from "~/tema";
 
 const NEGRO = "#05060F";
 const ORO = "#FFC53D";
+const VIOLETA = "#9B85FF";
 
 export function abrirCompraWeb(ruta: string) {
   vibrar.medio();
@@ -89,7 +90,7 @@ export function PaquetesMoneda({ tipo, ancho }: { tipo: "cometas" | "chispas"; a
         const sello = destacado ? "Más elegido" : p === mejor ? "Mejor valor" : null;
         return (
           <Animated.View key={p} entering={FadeInDown.delay(i * 90).duration(380)} style={{ width: anchoTarjeta }}>
-            <View style={[styles.tarjeta, { borderColor: destacado ? acento : "rgba(244,228,193,0.25)", boxShadow: destacado ? `5px 5px 0px ${acento}` : `4px 4px 0px ${NEGRO}` }, destacado && { backgroundColor: temaClaro ? conAlfa(acento, 0.14) : "#211A4A" }]}>
+            <View style={[styles.tarjeta, { borderColor: destacado ? acento : conAlfa(acento, 0.4), boxShadow: temaClaro ? `4px 4px 0px ${destacado ? acento : NEGRO}` : `0 0 ${destacado ? 18 : 10}px ${conAlfa(acento, destacado ? 0.45 : 0.18)}` }, destacado && { backgroundColor: temaClaro ? conAlfa(acento, 0.14) : "#211A4A" }]}>
               {sello && <Sello texto={sello} fondo={acento} />}
               <IlustracionMoneda tipo={tipo} nivel={i} tam={anchoTarjeta * 0.62} />
               <View style={{ alignItems: "center" }}>
@@ -134,14 +135,15 @@ export function PlanesPro() {
   return (
     <View style={{ gap: 22 }}>
       {planes.map((p, i) => {
-        const claro = !p.destacado;
+        const claro = !p.destacado && temaClaro;
         const tinta = claro ? "#1A1206" : color.texto;
+        const marca = p.destacado ? ORO : claro ? "#6C4CF1" : VIOLETA;
         const contenido = (
           <>
             {p.destacado && <Sello texto={`Ahorras ${ahorro.porcentaje} %`} fondo={ORO} />}
             <View style={styles.planCabecera}>
-              <Texto style={{ fontFamily: fuente.cuerpoBold, fontSize: 12, letterSpacing: 2.5, color: claro ? "#6C4CF1" : "#FFD36B" }}>{p.nombre.toUpperCase()}</Texto>
-              <IconoTrazo nombre={p.destacado ? "corona" : "destello"} tam={22} c={claro ? "#6C4CF1" : ORO} />
+              <Texto style={{ fontFamily: fuente.cuerpoBold, fontSize: 12, letterSpacing: 2.5, color: p.destacado ? "#FFD36B" : marca }}>{p.nombre.toUpperCase()}</Texto>
+              <IconoTrazo nombre={p.destacado ? "corona" : "destello"} tam={22} c={marca} />
             </View>
             <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 4 }}>
               <Texto style={{ fontFamily: fuente.display, fontSize: 40, lineHeight: 44, color: tinta }}>{precioTexto(PRODUCTOS[p.producto].precioUsd)}</Texto>
@@ -153,8 +155,8 @@ export function PlanesPro() {
             <View style={{ gap: 9 }}>
               {p.puntos.map((x) => (
                 <View key={x} style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-                  <View style={[styles.check, { backgroundColor: claro ? "#6C4CF1" : ORO }]}>
-                    <IconoTrazo nombre="check" tam={12} c={claro ? "#FFFFFF" : NEGRO} ancho={3.5} />
+                  <View style={[styles.check, { backgroundColor: marca }]}>
+                    <IconoTrazo nombre="check" tam={12} c={p.destacado ? NEGRO : "#FFFFFF"} ancho={3.5} />
                   </View>
                   <Texto v="fuerte" tam={14} c={tinta} style={{ flex: 1 }}>
                     {x}
@@ -162,19 +164,21 @@ export function PlanesPro() {
                 </View>
               ))}
             </View>
-            <BotonBrutal titulo={`Elegir ${p.nombre}`} fondo={claro ? "#6C4CF1" : ORO} texto={claro ? "#FFFFFF" : NEGRO} onPress={() => abrirCompraWeb("/pro")} />
+            <BotonBrutal titulo={`Elegir ${p.nombre}`} fondo={marca} texto={p.destacado ? NEGRO : "#FFFFFF"} onPress={() => abrirCompraWeb("/pro")} />
           </>
         );
         return (
           <Animated.View key={p.producto} entering={FadeInDown.delay(150 + i * 140).duration(420)}>
             {p.destacado ? (
               <SobreOscuro>
-                <LinearGradient colors={["#3B2C8F", "#2A1F5C", "#12172A"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.plan, { boxShadow: `7px 7px 0px ${ORO}` }]}>
+                <LinearGradient colors={["#3B2C8F", "#2A1F5C", "#12172A"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.plan, temaClaro ? { boxShadow: `7px 7px 0px ${ORO}` } : { borderColor: ORO, boxShadow: `0 0 24px ${conAlfa(ORO, 0.4)}` }]}>
                   {contenido}
                 </LinearGradient>
               </SobreOscuro>
-            ) : (
+            ) : claro ? (
               <View style={[styles.plan, { backgroundColor: "#F4E4C1", boxShadow: `7px 7px 0px ${NEGRO}` }]}>{contenido}</View>
+            ) : (
+              <View style={[styles.plan, { backgroundColor: "#0D1122", borderColor: conAlfa(VIOLETA, 0.6), boxShadow: `0 0 18px ${conAlfa(VIOLETA, 0.3)}` }]}>{contenido}</View>
             )}
           </Animated.View>
         );
