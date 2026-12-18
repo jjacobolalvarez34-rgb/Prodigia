@@ -41,6 +41,7 @@ Las mismas partes aprobadas en la web, llevadas a `mobile/` (paridad, `docs/PARI
 | 9 | Rankeds y Clanes | Temporada de Rankeds como franja fina (menos relleno, sin brillo, explicación corta); barra de guerra con dos tubos de neón del color de cada clan y una chispa, nombres con halo. | Hecha, por revisar |
 | 10 | Social | Cabecera con la ciudad cian de Social y el título en neón, como la web. | Hecha, por revisar |
 | 11 | Tienda | «Bazar» como letrero rosa de neón; en la Vitrina, las monedas y el plan mensual de Pro pasan de sombra dura y crema a tubos de neón sobre noche (en tema claro queda como estaba). | Hecha, por revisar |
+| 13 | Emojis | Revisado: la app no tiene emojis decorativos; solo símbolos (✓, ★, ☾, glifos de los mundos) y las reacciones del chat, que elige el jugador. Nada que cambiar. | — |
 
 ## Fuera de las partes
 - Efectos de Navidad visibles aunque el navegador pida menos movimiento: aprobado (22c3fedf).
