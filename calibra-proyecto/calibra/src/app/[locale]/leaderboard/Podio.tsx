@@ -67,7 +67,7 @@ function TarjetaPodio({ fila, indice, esUsuarioActual }: { fila: FilaRanking; in
       // ancestros ya puedan achicarse. El truncate de más abajo
       // necesita ESTE límite concreto para tener algo contra qué
       // truncar (ver auditoría del "podio cortado" más abajo).
-      className={`flex max-w-[8.5rem] flex-col items-center gap-2 rounded-t-2xl border-2 border-b-0 px-4 pt-5 pb-3 transition-transform hover:-translate-y-0.5 ${
+      className={`flex w-full max-w-[8.5rem] flex-col items-center gap-2 rounded-t-2xl border-2 border-b-0 px-4 pt-5 pb-3 transition-transform hover:-translate-y-0.5 ${
         esUsuarioActual ? "ring-2 ring-primario/50" : ""
       }`}
       style={{ borderColor: estilo.color, background: fondoPodio(estilo.color) }}
@@ -118,7 +118,7 @@ export default function Podio({ top3, miUserId, colorAcento = "#FFC53D" }: Props
   return (
     <div className="flex items-end justify-center gap-2 sm:gap-4">
       {segundo && (
-        <div className="flex min-w-0 flex-1 flex-col items-center">
+        <div className="flex min-w-0 max-w-[8.5rem] flex-1 flex-col items-center">
           <GlareHover
             width="100%"
             height="auto"
@@ -135,13 +135,13 @@ export default function Podio({ top3, miUserId, colorAcento = "#FFC53D" }: Props
             className={`w-full ${ESTILO[1].alto} flex items-start justify-center rounded-b-2xl border-2 border-t-0 pt-1`}
             style={{ borderColor: ESTILO[1].color, background: fondoPodio(ESTILO[1].color) }}
           >
-            <span className="font-display text-lg font-black text-foreground/70">2</span>
+            <span className="font-display text-lg font-black" style={{ color: ESTILO[1].color, textShadow: `0 0 8px ${ESTILO[1].color}` }}>2</span>
           </div>
         </div>
       )}
 
       {primero && (
-        <div className="flex min-w-0 flex-1 flex-col items-center">
+        <div className="flex min-w-0 max-w-[8.5rem] flex-1 flex-col items-center">
           <GlareHover
             width="100%"
             height="auto"
@@ -160,13 +160,13 @@ export default function Podio({ top3, miUserId, colorAcento = "#FFC53D" }: Props
             className={`w-full ${ESTILO[0].alto} flex items-start justify-center rounded-b-2xl border-2 border-t-0 pt-1`}
             style={{ borderColor: ESTILO[0].color, background: fondoPodio(ESTILO[0].color) }}
           >
-            <span className="font-display text-2xl font-black text-foreground/70">1</span>
+            <span className="font-display text-2xl font-black" style={{ color: ESTILO[0].color, textShadow: `0 0 8px ${ESTILO[0].color}` }}>1</span>
           </div>
         </div>
       )}
 
       {tercero && (
-        <div className="flex min-w-0 flex-1 flex-col items-center">
+        <div className="flex min-w-0 max-w-[8.5rem] flex-1 flex-col items-center">
           <GlareHover
             width="100%"
             height="auto"
@@ -183,7 +183,7 @@ export default function Podio({ top3, miUserId, colorAcento = "#FFC53D" }: Props
             className={`w-full ${ESTILO[2].alto} flex items-start justify-center rounded-b-2xl border-2 border-t-0 pt-1`}
             style={{ borderColor: ESTILO[2].color, background: fondoPodio(ESTILO[2].color) }}
           >
-            <span className="font-display text-lg font-black text-foreground/70">3</span>
+            <span className="font-display text-lg font-black" style={{ color: ESTILO[2].color, textShadow: `0 0 8px ${ESTILO[2].color}` }}>3</span>
           </div>
         </div>
       )}

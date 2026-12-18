@@ -189,7 +189,7 @@ function Podio({ filas, miId }: { filas: { placa: PlacaDatos; xp: number }[]; mi
       {orden.map((f) => {
         const puesto = filas.indexOf(f) + 1;
         return (
-          <Animated.View key={f.placa.id} entering={FadeInDown.delay(puesto * 120).duration(360)} style={{ flex: 1, alignItems: "center", gap: 6 }}>
+          <Animated.View key={f.placa.id} entering={FadeInDown.delay(puesto * 120).duration(360)} style={{ flex: 1, maxWidth: 136, alignItems: "center", gap: 6 }}>
             <AvatarMarco url={f.placa.avatarUrl} nombre={f.placa.nombre} marco={f.placa.marco} tam={puesto === 1 ? 58 : 46} />
             <NombreEstilizado texto={f.placa.nombre} fuente={f.placa.fuente} animacion={f.placa.animacion} tam={13} estilo={{ textAlign: "center", maxWidth: 100 }} ligero />
             <Texto v="mono" tam={12} c={colores[puesto]}>
@@ -201,7 +201,7 @@ function Podio({ filas, miId }: { filas: { placa: PlacaDatos; xp: number }[]; mi
                 { height: alturas[puesto], borderColor: conAlfa(colores[puesto], 0.6), boxShadow: brillo(colores[puesto], 18, f.placa.id === miId ? 0.5 : 0.2) },
               ]}
             >
-              <Texto style={{ fontFamily: fuente.display, fontSize: 26, color: colores[puesto] }}>{puesto}</Texto>
+              <Texto style={{ fontFamily: fuente.display, fontSize: 26, color: colores[puesto], textShadowColor: colores[puesto], textShadowRadius: 8, textShadowOffset: { width: 0, height: 0 } }}>{puesto}</Texto>
             </View>
           </Animated.View>
         );
@@ -542,7 +542,7 @@ const styles = StyleSheet.create({
   filaDuelo: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: color.border },
   miniBoton: { paddingHorizontal: 11, paddingVertical: 7, borderRadius: 10, borderWidth: 1, borderColor: color.border },
   enLinea: { flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 9, paddingVertical: 5, borderRadius: 999, backgroundColor: color.surface1, borderWidth: 1, borderColor: color.border },
-  podio: { flexDirection: "row", alignItems: "flex-end", gap: 8, paddingTop: 8 },
+  podio: { flexDirection: "row", alignItems: "flex-end", justifyContent: "center", gap: 8, paddingTop: 8 },
   escalon: { alignSelf: "stretch", borderTopLeftRadius: 14, borderTopRightRadius: 14, borderWidth: 1, borderBottomWidth: 0, backgroundColor: color.surface1, alignItems: "center", justifyContent: "center" },
 });
 
