@@ -1,26 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { createClient } from "@/lib/supabase/client";
 import { IconPerfil } from "@/components/icons";
-
-type Theme = "light" | "dark";
-
-function subscribeTheme(callback: () => void) {
-  const observer = new MutationObserver(callback);
-  observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
-  return () => observer.disconnect();
-}
-function getTheme(): Theme {
-  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-}
-function getThemeServerSnapshot(): Theme {
-  return "light";
-}
 
 // Fase S2: un solo desplegable de cuenta (Perfil / Ajustes / tema /
 // Salir) en vez de esos 4 accesos sueltos repartidos por la navbar.
@@ -32,7 +18,6 @@ export default function ProfileMenu() {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname() ?? "/";
-  const theme = useSyncExternalStore(subscribeTheme, getTheme, getThemeServerSnapshot);
   const [abierto, setAbierto] = useState(false);
   const [pathnameAnterior, setPathnameAnterior] = useState(pathname);
   const ref = useRef<HTMLDivElement>(null);
@@ -56,12 +41,6 @@ export default function ProfileMenu() {
       document.removeEventListener("keydown", onEscape);
     };
   }, []);
-
-  function alternarTema() {
-    const next: Theme = theme === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("prodigia-theme", next);
-  }
 
   async function salir() {
     const supabase = createClient();
@@ -141,13 +120,6 @@ export default function ProfileMenu() {
             >
               {t("docentes")}
             </Link>
-            <button
-              onClick={alternarTema}
-              role="menuitem"
-              className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm font-medium text-texto-secundario transition-colors hover:bg-surface-2 hover:text-foreground"
-            >
-              {theme === "dark" ? t("modoClaro") : t("modoOscuro")}
-            </button>
             <div role="menuitem" className="flex items-center justify-between px-3 py-2.5 text-sm font-medium text-texto-secundario">
               <span>{t("idioma")}</span>
               <div className="flex gap-1">

@@ -6,7 +6,6 @@ import { createClient } from "@/lib/supabase/client";
 import { sonidoHabilitado, sonidoHabilitadoServerSnapshot, setSonidoHabilitado, subscribeSonido } from "@/lib/sonido";
 import { efectosHabilitados, efectosHabilitadosServerSnapshot, setEfectosHabilitados, subscribeEfectos } from "@/lib/efectos";
 import { decoracionHabilitada, decoracionHabilitadaServerSnapshot, setDecoracionHabilitada, subscribeDecoracion } from "@/lib/decoracion";
-import ThemeToggle from "@/components/ThemeToggle";
 
 interface Props {
   userId: string;
@@ -107,13 +106,6 @@ export default function AjustesClient({ userId, ocultarDobleONadaInicial }: Prop
         </button>
       </section>
 
-      <section className="flex items-center justify-between rounded-2xl border border-border bg-surface px-5 py-4">
-        <div>
-          <p className="font-display font-semibold text-foreground">{t("tema")}</p>
-          <p className="text-sm text-texto-secundario">{t("temaDescripcion")}</p>
-        </div>
-        <ThemeToggle />
-      </section>
     </div>
   );
 }

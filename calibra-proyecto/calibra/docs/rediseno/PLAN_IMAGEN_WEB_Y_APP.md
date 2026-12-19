@@ -44,6 +44,7 @@ Las mismas partes aprobadas en la web, llevadas a `mobile/` (paridad, `docs/PARI
 | 13 | Emojis | Revisado: la app no tiene emojis decorativos; solo símbolos (✓, ★, ☾, glifos de los mundos) y las reacciones del chat, que elige el jugador. Nada que cambiar. | — |
 
 ## Fuera de las partes
+- Siempre de noche (pedido 2026-12-18): la web ya no sigue el modo claro del sistema; `data-theme="dark"` fijo en `<html>` y sin el interruptor de tema (menú de perfil, Ajustes y cabeceras). La app ya arrancaba siempre en la paleta de noche. Los temas comprados en la Tienda se respetan en las dos.
 - Podio del ranking (web y app): la base de cada puesto ya no es más ancha que su tarjeta (con un solo jugador quedaba un bloque gris de todo el ancho); el número de la base en neón de su medalla. Visto a 375 px junto con Clanes, que se ve bien.
 - Efectos de Navidad visibles aunque el navegador pida menos movimiento: aprobado (22c3fedf).
 - Nieve más liviana (menos lag): sprites pre-dibujados, 30 cuadros por segundo, 70 % de copos, sin giro (a7e42775).

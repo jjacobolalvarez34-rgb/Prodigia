@@ -1,5 +1,4 @@
 import Logo from "@/components/Logo";
-import ThemeToggle from "@/components/ThemeToggle";
 
 // Header minimalista para todo el flujo guiado de landing/demo (Fase 4
 // del rediseño): a propósito SIN <Link> en el logo y SIN ningún link de
@@ -18,7 +17,6 @@ export default function HeaderFlujo() {
           <Logo size={26} colorAro="#6C4CF1" />
           Prodigia
         </div>
-        <ThemeToggle />
       </div>
     </header>
   );

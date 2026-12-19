@@ -162,25 +162,19 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// themeColor vive en viewport (no en metadata) desde Next 14 — distinto
-// color según el tema del sistema, igual que --primario en globals.css.
+// themeColor vive en viewport (no en metadata) desde Next 14. Prodigia es
+// siempre de noche (la estética oficial), así que un solo color.
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#6C4CF1" },
-    { media: "(prefers-color-scheme: dark)", color: "#7C5CFF" },
-  ],
+  themeColor: "#7C5CFF",
 };
 
-// Fija el tema (claro/oscuro) en <html> antes del primer paint, para que no
-// haya un flash del tema equivocado mientras React hidrata.
+// Prodigia es siempre de noche (la Noche de Prodigia): el tema oscuro va fijo
+// en <html> y este script solo limpia la preferencia vieja de modo claro.
 const THEME_INIT_SCRIPT = `
 (function () {
   try {
-    var stored = localStorage.getItem("prodigia-theme");
-    var theme = stored === "light" || stored === "dark"
-      ? stored
-      : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.setAttribute("data-theme", "dark");
+    localStorage.removeItem("prodigia-theme");
   } catch (e) {}
 })();
 `;
@@ -196,6 +190,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang={locale}
+      data-theme="dark"
       suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${playfairDisplay.variable} ${caveat.variable} ${bebasNeue.variable} ${pacifico.variable} ${orbitron.variable} ${anton.variable} ${dancingScript.variable} ${bungee.variable} ${righteous.variable} ${russoOne.variable} ${pressStart.variable} ${monoton.variable} ${lobster.variable} ${permanentMarker.variable} ${cinzel.variable} ${bangers.variable} ${fredoka.variable} ${audiowide.variable} ${blackOps.variable} ${rubikGlitch.variable} ${silkscreen.variable} ${luckiestGuy.variable} ${specialElite.variable} h-full antialiased`}
     >

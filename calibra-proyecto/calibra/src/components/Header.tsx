@@ -19,7 +19,6 @@ import ProfileMenu from "./ProfileMenu";
 import RecorridoGuiado from "./tutorial/RecorridoGuiado";
 import BotonTutorial from "./tutorial/BotonTutorial";
 import { recorridoDeRutaWeb } from "@/lib/tutorial/recorridos";
-import ThemeToggle from "./ThemeToggle";
 
 // Fase II: el color de acento del nav sigue al mundo en el que estás
 // parado — no solo el ícono del tema, toda la interfaz "viaja" contigo.
@@ -191,7 +190,7 @@ export default function Header({ autenticado = false, invitado = false }: Props)
           </MenuEnlaces>
           {recorrido && <BotonTutorial id={recorrido} acento={colorMundo} />}
           {recorrido && <RecorridoGuiado key={recorrido} id={recorrido} acento={colorMundo} />}
-          {autenticado ? <ProfileMenu /> : <ThemeToggle />}
+          {autenticado && <ProfileMenu />}
         </nav>
       </div>
     </header>
